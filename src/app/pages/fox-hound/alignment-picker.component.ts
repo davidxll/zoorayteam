@@ -1,6 +1,6 @@
 import { NgForOf } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
-import { alignments, CatalogRow, LibraryState } from './library.state';
+import { alignments, CatalogRow, FoxHoundState } from './fox-hound.state';
 
 const options = alignments.map((label, index) => {
   const shade = Math.round(255 * (1 - index / (alignments.length - 1)));
@@ -35,7 +35,7 @@ export class AlignmentPickerComponent {
   readonly options = options;
   readonly selected = computed(() => options.find(option => option.label === this.book().alignment));
 
-  constructor(private state: LibraryState) {}
+  constructor(private state: FoxHoundState) {}
 
   choose(index: number): void {
     // The disabled placeholder occupies the first slot.

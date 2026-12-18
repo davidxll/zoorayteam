@@ -4,12 +4,12 @@ import { RecipeDetailsComponent } from './components/recipe-details/recipe-detai
 import { RecipesComponent } from './components/recipes/recipes.component';
 import { ShoppingCartComponent } from './components/shopping-cart/shopping-cart.component';
 import { WeeklyMenuComponent } from './components/weekly-menu/weekly-menu.component';
-import { KitchenComponent } from './kitchen.component';
+import { PandaemoniumComponent } from './pandaemonium.component';
 
-export const kitchenRoutes: Routes = [
+export const pandaemoniumRoutes: Routes = [
   {
     path: '',
-    component: KitchenComponent,
+    component: PandaemoniumComponent,
     children: [
       { path: 'recipe', component: RecipesComponent },
       { path: 'recipe/:id/edit', component: RecipeDetailsComponent },

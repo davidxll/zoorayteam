@@ -1,4 +1,4 @@
-﻿import { Component, ElementRef, OnDestroy, ViewChild } from '@angular/core';
+import { Component, ElementRef, OnDestroy, ViewChild } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { makePage, nextKey } from './sand';
 
@@ -9,7 +9,7 @@ import { makePage, nextKey } from './sand';
   styleUrl: './paper-sand.scss',
   template: `
     <main>
-      <a routerLink="/library" aria-label="Back to Library" title="Back to Library"
+      <a routerLink="/fox-hound" aria-label="Back to Fox Hound" title="Back to Fox Hound"
          class="fixed top-0 left-0 z-10 flex h-12 w-11 flex-col items-center justify-center text-sm text-amber-200 hover:text-amber-50">
         <span class="text-2xl leading-5" aria-hidden="true">←</span>
         Back

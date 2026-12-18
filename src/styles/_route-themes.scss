@@ -1,0 +1,43 @@
+
+.app-shell:has(app-pandaemonium) {
+  --spots: url('../assets/img/dalmatian.svg');
+  background: #18181b;
+
+  > header {
+    background: linear-gradient(105deg, #101012 18%, transparent 43% 50%, #101012 66%),
+                var(--spots) center / 155px auto, white;
+    border-bottom: 3px solid white;
+  }
+  > div {
+    background: linear-gradient(#242428ed, #121214eb), var(--spots), white;
+  }
+  header a { color: white; filter: grayscale(1); }
+  header .active, header .btn-purple { color: #111; background: white; }
+  header .active::before { filter: grayscale(1) brightness(.25); }
+  header .bg-gray-900 { background: #18181b; }
+}
+
+.app-shell:has(app-fox-hound) {
+  --camo: url('../assets/img/field-camo.svg');
+  background: #304636;
+
+  > header {
+    background: linear-gradient(105deg, #243e30 18%, transparent 43% 50%, #243e30 66%),
+                var(--camo) center / 230px auto;
+    border-bottom: 3px solid #ffbc81;
+  }
+  > div {
+    background: linear-gradient(120deg, #fff9ece3, #f4f8eada), var(--camo);
+    color: #213a2b;
+  }
+  header .active, header .btn-purple { background: #ffc38b; color: #213a2b; }
+  header .active::before { filter: brightness(.38); }
+  header .bg-gray-900 { background: #243e30; }
+}
+
+@media (max-width: 1199px) {
+  .app-shell:is(:has(app-fox-hound), :has(app-pandaemonium)) > header {
+    background-color: #111;
+    background-image: linear-gradient(#000a, #000a), var(--spots, var(--camo));
+  }
+}

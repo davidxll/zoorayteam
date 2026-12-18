@@ -5,6 +5,7 @@
 @use 'toolbar';
 @use 'form';
 @use 'papyrus';
+@use 'route-themes';
 
 body:before {
   @apply bg-gray-800;

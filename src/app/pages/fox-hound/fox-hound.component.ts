@@ -2,22 +2,22 @@ import { AsyncPipe, LowerCasePipe, NgForOf, NgIf } from '@angular/common';
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { ActivatedRoute, RouterLinkWithHref, RouterLinkActive } from '@angular/router';
 import { BookLinkComponent } from '../book-link.component';
-import { LibraryGridComponent } from './library-grid.component';
-import { LibraryState, Section, sections } from './library.state';
+import { FoxHoundGridComponent } from './fox-hound-grid.component';
+import { FoxHoundState, Section, sections } from './fox-hound.state';
 
 @Component({
-  selector: 'app-library',
+  selector: 'app-fox-hound',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [AsyncPipe, BookLinkComponent, LibraryGridComponent, NgIf, NgForOf, LowerCasePipe, RouterLinkWithHref, RouterLinkActive],
+  imports: [AsyncPipe, BookLinkComponent, FoxHoundGridComponent, NgIf, NgForOf, LowerCasePipe, RouterLinkWithHref, RouterLinkActive],
   template: `
     <div class="container mx-auto grid grid-cols-12 gap-4 pb-6">
-      <nav aria-label="Library" class="col-span-12 lg:col-span-2">
+      <nav aria-label="Fox Hound" class="col-span-12 lg:col-span-2">
         <ul class="flex flex-wrap lg:flex-col gap-1">
           <li *ngFor="let item of sections" class="flex-grow">
-            <a [routerLink]="['/library', item | lowercase]" routerLinkActive="bg-purple-800 font-semibold"
+            <a [routerLink]="['/fox-hound', item | lowercase]" routerLinkActive="bg-green-950 text-white font-semibold"
                #link="routerLinkActive" [attr.aria-current]="link.isActive ? 'page' : null"
-               [class.hover:bg-gray-700]="!link.isActive"
+               [class.hover:bg-orange-200]="!link.isActive"
                class="block rounded-md py-3 px-2 lg:px-3 text-center lg:text-left transition">{{ item }}</a>
           </li>
         </ul>
@@ -31,7 +31,7 @@ import { LibraryState, Section, sections } from './library.state';
       </div>
       <ng-container *ngIf="view$ | async as view; else loading">
         <p *ngIf="view.failed" role="alert">Couldn’t load the catalog. Refresh the page to try again.</p>
-        <app-library-grid *ngIf="!view.failed" [title]="title" [rows]="view.rows" [search]="query"></app-library-grid>
+        <app-fox-hound-grid *ngIf="!view.failed" [title]="title" [rows]="view.rows" [search]="query"></app-fox-hound-grid>
       </ng-container>
       <ng-template #loading><p role="status">Loading catalog…</p></ng-template>
       </main>
@@ -39,11 +39,11 @@ import { LibraryState, Section, sections } from './library.state';
     </div>
   `
 })
-export class LibraryComponent {
+export class FoxHoundComponent {
   readonly sections = sections;
   readonly title: Section = this.route.snapshot.data['title'];
   readonly view$ = this.state.view(this.title);
   query = '';
 
-  constructor(private state: LibraryState, private route: ActivatedRoute) {}
+  constructor(private state: FoxHoundState, private route: ActivatedRoute) {}
 }

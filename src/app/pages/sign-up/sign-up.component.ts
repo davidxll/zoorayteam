@@ -147,7 +147,7 @@ export class SignUpComponent implements OnInit {
 
   ngOnInit(): void {
     if (this.authService.isAuthenticated()) {
-      this.router.navigate(['/kitchen']);
+      this.router.navigate(['/pandaemonium']);
     }
   }
 

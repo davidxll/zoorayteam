@@ -2,16 +2,16 @@ import { AfterViewInit, ChangeDetectionStrategy, Component, ComponentRef, Elemen
   input, OnChanges, OnDestroy, SimpleChanges, ViewContainerRef } from '@angular/core';
 import { ColDef, createGrid, GridApi, ICellRendererParams } from 'ag-grid-community';
 import { AlignmentPickerComponent } from './alignment-picker.component';
-import { CatalogRow, Row, Section } from './library.state';
+import { CatalogRow, Row, Section } from './fox-hound.state';
 
 @Component({
-  selector: 'app-library-grid',
+  selector: 'app-fox-hound-grid',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'block ag-theme-quartz-dark h-[68vh]' },
   template: ''
 })
-export class LibraryGridComponent implements AfterViewInit, OnChanges, OnDestroy {
+export class FoxHoundGridComponent implements AfterViewInit, OnChanges, OnDestroy {
   readonly title = input.required<Section>();
   readonly rows = input.required<Row[]>();
   readonly search = input('');

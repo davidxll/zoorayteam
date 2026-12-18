@@ -67,7 +67,7 @@ export class AuthService {
             length: 4000
           } as AlertMessage;
           this.alertService.sendMessage(result);
-          this.router.navigate(['/kitchen']);
+          this.router.navigate(['/pandaemonium']);
         })
       );
   }

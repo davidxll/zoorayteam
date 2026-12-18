@@ -2,8 +2,8 @@
 
 This Angular 20 frontend has two main sections.
 
-- [Kitchen](http://localhost:4200/kitchen) opens the recipe list and includes a recipe editor, ingredients, a weekly menu, and a shopping cart.
-- [Library](http://localhost:4200/library) opens the books view and includes pages for patrons and libraries.
+- [Pandaemonium](http://localhost:4200/pandaemonium) opens the recipe list and includes a recipe editor, ingredients, a weekly menu, and a shopping cart.
+- [Fox Hound](http://localhost:4200/fox-hound) opens the books view and includes pages for patrons and libraries.
 
 ## Run locally
 
@@ -42,6 +42,6 @@ The repository currently contains no `*.spec.ts` test files.
 
 1. In the repository, open **Settings → Pages → Build and deployment** and select **GitHub Actions** as the source.
 2. Push to `main` or run **Deploy to GitHub Pages** from the Actions tab. The workflow reads the site's base path from GitHub and deploys with the built-in token.
-3. Open the URL shown by the deployment. The default Kitchen link is [davidxll.github.io/zoorayteam/#/kitchen](https://davidxll.github.io/zoorayteam/#/kitchen). The hash keeps refreshes on the static entry page.
+3. Open the URL shown by the deployment. The default Pandaemonium link is [davidxll.github.io/zoorayteam/#/pandaemonium](https://davidxll.github.io/zoorayteam/#/pandaemonium). The hash keeps refreshes on the static entry page.
 
 Pages hosts only the frontend. For authentication and recipe requests, the production API must allow the published site's origin (by default `https://davidxll.github.io`) through CORS.

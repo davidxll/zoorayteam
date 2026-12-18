@@ -8,16 +8,10 @@ import { AuthService } from './services/auth.service';
   selector: 'app-root',
   standalone: true,
   imports: [NgIf, NgClass, RouterOutlet, RouterLinkWithHref, RouterLinkActive, AlertComponent],
-  styles: [`
-    .grid:has(app-paper-sand) {
-      display: block;
-      > header, > footer { display: none; }
-      > div { padding: 0; overflow: visible; }
-    }
-  `],
+  styleUrl: './app.component.scss',
   template: `
-    <div class="grid min-h-screen max-h-screen min-w-full max-w-full grid-rows-[auto,1fr,auto]">
-      <header class="bg-purple-800 p-2 text-white">
+    <div class="app-shell grid min-h-screen max-h-screen min-w-full max-w-full grid-rows-[auto,1fr,auto]">
+      <header class="bg-emerald-950 p-2 text-white">
         <div class="container mx-auto">
           <div class="flex justify-between items-center">
 
@@ -33,16 +27,9 @@ import { AuthService } from './services/auth.service';
               </div>
 
               <ul class="flex flex-col text-xl space-y-2 items-stretch w-full">
-                <li><a (click)="closeMobileNav()" class="rounded-md p-2 flex items-center" routerLink="/library" routerLinkActive="font-semibold bg-purple-600 text-white">
-                  <img class="h-6 w-6 mr-3" src="./assets/icons/book.svg" alt="">Library
-                </a></li>
+                <li><a (click)="closeMobileNav()" class="forest" routerLink="/fox-hound" routerLinkActive="active">Fox Hound</a></li>
 
-                <li *ngIf="authService.isAuthenticated()"><a (click)="closeMobileNav()" class="block rounded-md p-2" routerLink="kitchen" routerLinkActive="font-semibold bg-purple-600 text-white">
-                  <div class="flex items-center">
-                    <img class="h-6 w-6 mr-3" src="./assets/icons/book.svg" alt="Kitchen icon">
-                    Kitchen
-                  </div>
-                </a></li>
+                <li *ngIf="authService.isAuthenticated()"><a (click)="closeMobileNav()" class="bamboo" routerLink="/pandaemonium" routerLinkActive="active">Pandaemonium</a></li>
               </ul>
             </div>
 
@@ -54,12 +41,12 @@ import { AuthService } from './services/auth.service';
             <div class="block sm:hidden"></div>
 
             <nav class="hidden sm:block">
-              <ul class="flex space-x-3">
-                <li><a class="px-2" routerLink="/library" routerLinkActive="font-semibold pb-1">Library</a></li>
+              <ul class="flex items-center space-x-3">
+                <li><a class="forest" routerLink="/fox-hound" routerLinkActive="active">Fox Hound</a></li>
 
                 <li *ngIf="!authService.isAuthenticated()"><a class="px-2" routerLink="login" routerLinkActive="font-semibold pb-1" [routerLinkActiveOptions]="{ exact: true }">Log In</a></li>
                 <li *ngIf="!authService.isAuthenticated()"><a class="px-2 btn-purple" routerLink="signup" routerLinkActive="font-semibold" [routerLinkActiveOptions]="{ exact: true }">Sign Up</a></li>
-                <li *ngIf="authService.isAuthenticated()"><a class="px-2" routerLink="kitchen" routerLinkActive="font-semibold pb-1">Kitchen</a></li>
+                <li *ngIf="authService.isAuthenticated()"><a class="bamboo" routerLink="/pandaemonium" routerLinkActive="active">Pandaemonium</a></li>
               </ul>
             </nav>
           </div>

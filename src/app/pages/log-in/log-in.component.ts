@@ -60,7 +60,7 @@ export class LogInComponent implements OnInit {
 
   ngOnInit(): void {
     if (this.authService.isAuthenticated()) {
-      this.router.navigate(['/kitchen']);
+      this.router.navigate(['/pandaemonium']);
     }
   }
 

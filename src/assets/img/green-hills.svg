@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1440 800" preserveAspectRatio="none">
+  <defs>
+    <path id="fir" d="M0 0-16 39-8 35-25 67-14 63-34 96-4 91-4 110H4V91L34 96 14 63 25 67 8 35 16 39Z"/>
+    <g id="grove">
+      <use xlink:href="#fir" transform="translate(0 35) scale(.7)"/>
+      <use xlink:href="#fir" x="39"/>
+      <use xlink:href="#fir" transform="translate(78 25) scale(.85)"/>
+      <use xlink:href="#fir" transform="translate(115 45) scale(.6)"/>
+    </g>
+    <pattern id="ridge" width="145" height="800" patternUnits="userSpaceOnUse" fill="#509a72">
+      <use xlink:href="#grove"/><path d="M0 95H145V800H0Z"/>
+    </pattern>
+  </defs>
+  <path fill="#a3d994" d="M0 612Q266 552 546 628T1060 556Q1270 404 1440 428V800H0Z"/>
+  <path fill="url(#ridge)" opacity=".32" transform="translate(0 660) skewY(-7)" d="M0 0H1440V400H0Z"/>
+  <path fill="#69bc87" d="M0 595Q210 594 515 680T1045 654Q1280 562 1440 566V800H0Z"/>
+  <g fill="#409e76">
+    <use xlink:href="#grove" transform="translate(0 493) scale(1.66)"/>
+    <use xlink:href="#grove" transform="translate(199 612) scale(.82)"/>
+    <use xlink:href="#grove" transform="translate(1210 499) scale(1.6)"/>
+    <path d="M0 620Q330 670 584 755L1070 710Q1290 621 1440 605V800H0Z"/>
+  </g>
+  <g fill="#21775e">
+    <use xlink:href="#grove" transform="translate(-60 570) scale(2)"/>
+    <use xlink:href="#grove" transform="translate(1320 535) scale(2)"/>
+    <path d="M0 687Q285 779 590 755T1050 723Q1260 725 1440 675V800H0Z"/>
+  </g>
+</svg>

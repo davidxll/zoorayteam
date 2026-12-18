@@ -48,7 +48,7 @@ interface LibraryRow extends NamedRecord {
 export type Row = CatalogRow | PatronRow | LibraryRow;
 
 @Injectable({ providedIn: 'root' })
-export class LibraryState {
+export class FoxHoundState {
   private readonly edits = new BehaviorSubject<ReadonlyMap<number, Alignment>>(new Map());
   private readonly catalog = forkJoin({
     books: this.http.get<Book[]>('assets/mock/books.json'),

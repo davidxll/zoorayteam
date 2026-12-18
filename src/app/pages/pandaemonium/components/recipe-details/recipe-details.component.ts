@@ -87,17 +87,17 @@ export class RecipeDetailsComponent implements OnInit {
     this.recipeService.updateRecipe(this.recipe)
       .subscribe(() => {
         this.weeklyMenuService.updateWeeklyMenu(this.weeklyMenu)
-          .subscribe(() => this.router.navigate(['/kitchen']));
+          .subscribe(() => this.router.navigate(['/pandaemonium']));
       });
   }
 
   onDeleteClicked(): void {
     this.recipeService.deleteRecipe(this.recipe.id)
-      .subscribe(() => this.router.navigate(['/kitchen']));
+      .subscribe(() => this.router.navigate(['/pandaemonium']));
   }
 
   onCancelClicked(): void {
-    this.router.navigate(['/kitchen']);
+    this.router.navigate(['/pandaemonium']);
   }
 
   addToWeeklyMenu(item: WeeklyMenuItem, mealType: MealType) {
