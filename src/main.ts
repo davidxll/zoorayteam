@@ -3,8 +3,8 @@ import { enableProdMode, provideZoneChangeDetection } from '@angular/core';
 import { bootstrapApplication } from '@angular/platform-browser';
 import { provideRouter, withHashLocation } from '@angular/router';
 import { AppComponent } from './app/app.component';
-import { routes } from './app/app.routes';
-import { production } from './app/api';
+import { routes } from './routes/app.routes';
+import { production } from './app/production';
 
 declare const GITHUB_PAGES: boolean;
 const pages = typeof GITHUB_PAGES !== 'undefined' && GITHUB_PAGES;

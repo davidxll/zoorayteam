@@ -12,8 +12,8 @@
     background: linear-gradient(#242428ed, #121214eb), var(--spots), white;
   }
   header a { color: white; filter: grayscale(1); }
-  header .active { color: #111; background: white; }
-  header .active::before { filter: grayscale(1) brightness(.25); }
+  header .app-nav-active { color: #111; background: white; }
+  header .app-nav-active::before { filter: grayscale(1) brightness(.25); }
   header .bg-gray-900 { background: #18181b; }
 }
 
@@ -30,8 +30,8 @@
     background: linear-gradient(120deg, #fff9ece3, #f4f8eada), var(--camo);
     color: #213a2b;
   }
-  header .active { background: #ffc38b; color: #213a2b; }
-  header .active::before { filter: brightness(.38); }
+  header .app-nav-active { background: #ffc38b; color: #213a2b; }
+  header .app-nav-active::before { filter: brightness(.38); }
   header .bg-gray-900 { background: #243e30; }
 }
 

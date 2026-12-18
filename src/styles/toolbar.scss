@@ -38,7 +38,7 @@
   }
 }
 
-.toolbar-icon {
+%toolbar-icon {
   @apply
     py-2
     px-4
@@ -56,11 +56,11 @@
 }
 
 .toolbar-icon-green {
-  @extend .toolbar-icon;
+  @extend %toolbar-icon;
   @apply bg-green-700;
 }
 
 .toolbar-icon-blue {
-  @extend .toolbar-icon;
+  @extend %toolbar-icon;
   @apply bg-blue-600;
 }

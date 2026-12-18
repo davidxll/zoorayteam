@@ -1,5 +1,4 @@
-
-.btn {
+%button-base {
   @apply
     px-3
     sm:px-6
@@ -17,7 +16,7 @@
 }
 
 .btn-green {
-  @extend .btn;
+  @extend %button-base;
   @apply
     bg-green-700
     hover:bg-green-800
@@ -27,7 +26,7 @@
 }
 
 .btn-blue {
-  @extend .btn;
+  @extend %button-base;
   @apply
     bg-blue-600
     hover:bg-blue-700
@@ -37,7 +36,7 @@
 }
 
 .btn-purple {
-  @extend .btn;
+  @extend %button-base;
   @apply
     bg-purple-600
     hover:bg-purple-700
@@ -47,7 +46,7 @@
 }
 
 .btn-red {
-  @extend .btn;
+  @extend %button-base;
   @apply
     bg-red-600
     hover:bg-red-700
@@ -58,7 +57,7 @@
 
 
 .btn-cancel {
-  @extend .btn;
+  @extend %button-base;
   @apply
     bg-gray-800
     hover:bg-gray-700

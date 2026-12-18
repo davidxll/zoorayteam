@@ -1,6 +1,6 @@
 import { NgClass } from '@angular/common';
 import { RouterOutlet, RouterLinkWithHref, RouterLinkActive } from '@angular/router';
-import { AlertComponent } from './alert/alert.component';
+import { AlertComponent } from './shared/alerts/alert.component';
 import { Component, ChangeDetectionStrategy } from '@angular/core';
 
 @Component({
@@ -28,8 +28,8 @@ import { Component, ChangeDetectionStrategy } from '@angular/core';
               </div>
 
               <ul class="flex flex-col text-xl space-y-2 items-stretch w-full">
-                <li><a (click)="closeMobileNav()" class="forest" routerLink="/fox-hound" routerLinkActive="active" ariaCurrentWhenActive="page">Fox Hound</a></li>
-                <li><a (click)="closeMobileNav()" class="bamboo" routerLink="/pandaemonium" routerLinkActive="active" ariaCurrentWhenActive="page">Pandaemonium</a></li>
+                <li><a (click)="closeMobileNav()" class="app-nav-forest" routerLink="/fox-hound" routerLinkActive="app-nav-active" ariaCurrentWhenActive="page">Fox Hound</a></li>
+                <li><a (click)="closeMobileNav()" class="app-nav-bamboo" routerLink="/pandaemonium" routerLinkActive="app-nav-active" ariaCurrentWhenActive="page">Pandaemonium</a></li>
               </ul>
             </nav>
 
@@ -42,8 +42,8 @@ import { Component, ChangeDetectionStrategy } from '@angular/core';
 
             <nav aria-label="Primary" class="hidden sm:block">
               <ul class="flex items-center space-x-3">
-                <li><a class="forest" routerLink="/fox-hound" routerLinkActive="active" ariaCurrentWhenActive="page">Fox Hound</a></li>
-                <li><a class="bamboo" routerLink="/pandaemonium" routerLinkActive="active" ariaCurrentWhenActive="page">Pandaemonium</a></li>
+                <li><a class="app-nav-forest" routerLink="/fox-hound" routerLinkActive="app-nav-active" ariaCurrentWhenActive="page">Fox Hound</a></li>
+                <li><a class="app-nav-bamboo" routerLink="/pandaemonium" routerLinkActive="app-nav-active" ariaCurrentWhenActive="page">Pandaemonium</a></li>
               </ul>
             </nav>
           </div>
