@@ -4,6 +4,7 @@
 @use 'button';
 @use 'toolbar';
 @use 'form';
+@use 'papyrus';
 
 body:before {
   @apply bg-gray-800;

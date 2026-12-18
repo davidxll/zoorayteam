@@ -1,6 +1,7 @@
 import { AsyncPipe, LowerCasePipe, NgForOf, NgIf } from '@angular/common';
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { ActivatedRoute, RouterLinkWithHref, RouterLinkActive } from '@angular/router';
+import { BookLinkComponent } from '../book-link.component';
 import { LibraryGridComponent } from './library-grid.component';
 import { LibraryState, Section, sections } from './library.state';
 
@@ -8,11 +9,11 @@ import { LibraryState, Section, sections } from './library.state';
   selector: 'app-library',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [AsyncPipe, LibraryGridComponent, NgIf, NgForOf, LowerCasePipe, RouterLinkWithHref, RouterLinkActive],
+  imports: [AsyncPipe, BookLinkComponent, LibraryGridComponent, NgIf, NgForOf, LowerCasePipe, RouterLinkWithHref, RouterLinkActive],
   template: `
     <div class="container mx-auto grid grid-cols-12 gap-4 pb-6">
       <nav aria-label="Library" class="col-span-12 lg:col-span-2">
-        <ul class="flex lg:flex-col gap-1">
+        <ul class="flex flex-wrap lg:flex-col gap-1">
           <li *ngFor="let item of sections" class="flex-grow">
             <a [routerLink]="['/library', item | lowercase]" routerLinkActive="bg-purple-800 font-semibold"
                #link="routerLinkActive" [attr.aria-current]="link.isActive ? 'page' : null"
@@ -34,6 +35,7 @@ import { LibraryState, Section, sections } from './library.state';
       </ng-container>
       <ng-template #loading><p role="status">Loading catalog…</p></ng-template>
       </main>
+      <app-book-link></app-book-link>
     </div>
   `
 })

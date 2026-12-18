@@ -1,10 +1,11 @@
 import { Component } from '@angular/core';
 import { RouterLinkWithHref } from '@angular/router';
+import { BookLinkComponent } from '../book-link.component';
 
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [RouterLinkWithHref],
+  imports: [RouterLinkWithHref, BookLinkComponent],
   template: `
     <main class="mx-auto flex min-h-[75vh] max-w-5xl flex-col-reverse items-center justify-center gap-8 px-5 py-10 text-center md:flex-row md:justify-between md:text-left">
       <div>
@@ -27,6 +28,9 @@ import { RouterLinkWithHref } from '@angular/router';
       </div>
       <img src="assets/img/logo_mix.png" alt="" class="w-40 -rotate-6 drop-shadow-2xl md:w-1/3">
     </main>
+    <div class="container mx-auto grid grid-cols-12 pt-4 pb-6">
+      <app-book-link></app-book-link>
+    </div>
   `
 })
 export class HomeComponent {}

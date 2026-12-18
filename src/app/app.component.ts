@@ -8,6 +8,13 @@ import { AuthService } from './services/auth.service';
   selector: 'app-root',
   standalone: true,
   imports: [NgIf, NgClass, RouterOutlet, RouterLinkWithHref, RouterLinkActive, AlertComponent],
+  styles: [`
+    .grid:has(app-paper-sand) {
+      display: block;
+      > header, > footer { display: none; }
+      > div { padding: 0; overflow: visible; }
+    }
+  `],
   template: `
     <div class="grid min-h-screen max-h-screen min-w-full max-w-full grid-rows-[auto,1fr,auto]">
       <header class="bg-purple-800 p-2 text-white">

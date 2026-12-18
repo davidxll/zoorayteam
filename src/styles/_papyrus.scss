@@ -1,0 +1,15 @@
+﻿.papyrus {
+  position:relative;
+  background:linear-gradient(90deg,#68320f77,transparent 6%),
+    repeating-linear-gradient(1deg,#81470908 0 1px,transparent 2px 5px),
+    radial-gradient(ellipse,#f8eac3,#e9cd93 75%,#ad713c);
+}
+.papyrus::after {
+  content:'';
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence baseFrequency='.42 .76' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath filter='url(%23g)' opacity='.7' d='M0 0h220v220H0z'/%3E%3C/svg%3E");
+  mix-blend-mode:multiply;
+}
+
