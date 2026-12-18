@@ -18,25 +18,21 @@ Open [localhost:4200](http://localhost:4200). Angular CLI runs Vite for developm
 
 ### Connect the API
 
-Authentication and recipe requests need a separate backend. By default, the development proxy forwards requests to `http://localhost:8080` and strips the `/api` prefix.
+Recipe requests need a separate backend. By default, the development proxy forwards requests to `http://localhost:8080` and strips the `/api` prefix.
 
 | Frontend path | Backend path |
 | --- | --- |
-| `/api/auth` | `/auth` |
 | `/api/recipe-book` | `/recipe-book` |
 
 If your backend runs elsewhere, change `target` in [proxy.conf.json](proxy.conf.json) and restart the development server. Use `npm start` to serve the UI without the proxy.
 
-## Build and test
+## Build
 
 | Command | What it does |
 | --- | --- |
 | `npm run build` | Creates an optimized build in `dist/browser/` that uses `https://api.serodev.com`. |
 | `npm run build:pages` | Builds for `/zoorayteam/` with hash routing in `dist/browser/`. |
 | `npm run watch` | Rebuilds the development bundle when files change. |
-| `npm test` | Starts the Karma test runner with Jasmine and Chrome. |
-
-The repository currently contains no `*.spec.ts` test files.
 
 ## Publish to GitHub Pages
 
@@ -44,4 +40,4 @@ The repository currently contains no `*.spec.ts` test files.
 2. Push to `main` or run **Deploy to GitHub Pages** from the Actions tab. The workflow reads the site's base path from GitHub and deploys with the built-in token.
 3. Open the URL shown by the deployment. The default Pandaemonium link is [davidxll.github.io/zoorayteam/#/pandaemonium](https://davidxll.github.io/zoorayteam/#/pandaemonium). The hash keeps refreshes on the static entry page.
 
-Pages hosts only the frontend. For authentication and recipe requests, the production API must allow the published site's origin (by default `https://davidxll.github.io`) through CORS.
+Pages hosts only the frontend. For recipe requests, the production API must allow the published site's origin (by default `https://davidxll.github.io`) through CORS.

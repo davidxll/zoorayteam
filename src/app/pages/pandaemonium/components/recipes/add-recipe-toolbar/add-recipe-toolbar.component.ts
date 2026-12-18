@@ -18,11 +18,11 @@ import { Component, output } from '@angular/core';
           (keypress)="isRecipeNameValid() && $event.key =='Enter' ? onAddClicked() : null"
           type="text"
           maxlength="50"
-          placeholder="Enter new recipe name">
+          aria-label="recipe name" placeholder="Enter new recipe name">
       </div>
 
       <div class="btn-container">
-        <button class="btn-blue md:block hidden" [disabled]="!isRecipeNameValid()" (click)="onAddClicked()">Add</button>
+        <button class="btn-blue" [disabled]="!isRecipeNameValid()" (click)="onAddClicked()">Add</button>
         <button class="btn-cancel" (click)="onCancelClicked()">Cancel</button>
       </div>
     </div>

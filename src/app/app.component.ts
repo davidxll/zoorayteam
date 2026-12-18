@@ -1,13 +1,12 @@
-import { NgClass, NgIf } from '@angular/common';
+import { NgClass } from '@angular/common';
 import { RouterOutlet, RouterLinkWithHref, RouterLinkActive } from '@angular/router';
 import { AlertComponent } from './alert/alert.component';
 import { Component } from '@angular/core';
-import { AuthService } from './services/auth.service';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [NgIf, NgClass, RouterOutlet, RouterLinkWithHref, RouterLinkActive, AlertComponent],
+  imports: [NgClass, RouterOutlet, RouterLinkWithHref, RouterLinkActive, AlertComponent],
   styleUrl: './app.component.scss',
   template: `
     <div class="app-shell grid min-h-screen max-h-screen min-w-full max-w-full grid-rows-[auto,1fr,auto]">
@@ -15,38 +14,35 @@ import { AuthService } from './services/auth.service';
         <div class="container mx-auto">
           <div class="flex justify-between items-center">
 
-            <button (click)="openMobileNav()" class="block sm:hidden mr-2" aria-label="Open navigation menu">
+            <button #toggle aria-controls="mobile-nav" [attr.aria-expanded]="showMobileNav" (click)="openMobileNav()" class="block sm:hidden mr-2" aria-label="Open navigation menu">
               <img class="h-6 w-6" src="./assets/icons/burger-menu.svg" alt="Navigation menu icon">
             </button>
 
-            <div class="absolute top-0 p-2 mb-6 w-72 h-screen bg-gray-900 drop-shadow-lg backdrop-filter backdrop-blur-3xl transition-all ease-in duration-200 z-50" [ngClass]="{'-left-72': !showMobileNav, 'left-0': showMobileNav}">
+            <nav id="mobile-nav" aria-label="Primary" [inert]="!showMobileNav" (keydown.escape)="closeMobileNav(); toggle.focus()"
+                 class="sm:hidden absolute top-0 p-2 mb-6 w-72 h-screen bg-gray-900 drop-shadow-lg backdrop-filter backdrop-blur-3xl transition-all ease-in duration-200 z-50" [ngClass]="{'-left-72': !showMobileNav, 'left-0': showMobileNav}">
               <div class="flex justify-end mt-2 mb-5 px-3">
-                <button (click)="closeMobileNav()" aria-label="Close navigation menu">
+                <button (click)="closeMobileNav(); toggle.focus()" aria-label="Close navigation menu">
                   <img class="h-6 w-6" src="./assets/icons/close.svg" alt="Close icon">
                 </button>
               </div>
 
               <ul class="flex flex-col text-xl space-y-2 items-stretch w-full">
-                <li><a (click)="closeMobileNav()" class="forest" routerLink="/fox-hound" routerLinkActive="active">Fox Hound</a></li>
-
-                <li *ngIf="authService.isAuthenticated()"><a (click)="closeMobileNav()" class="bamboo" routerLink="/pandaemonium" routerLinkActive="active">Pandaemonium</a></li>
+                <li><a (click)="closeMobileNav()" class="forest" routerLink="/fox-hound" routerLinkActive="active" ariaCurrentWhenActive="page">Fox Hound</a></li>
+                <li><a (click)="closeMobileNav()" class="bamboo" routerLink="/pandaemonium" routerLinkActive="active" ariaCurrentWhenActive="page">Pandaemonium</a></li>
               </ul>
-            </div>
+            </nav>
 
             <div class="flex items-center mr-10">
-              <img class="w-9 mr-3" src="./assets/img/logo.png" alt="Panda Logo"/>
+              <img class="h-9 w-9 mr-3 object-contain" src="./assets/img/hardcore.png" alt="" title="The raw core of Zoorayteam"/>
               <a class="text-xl font-semibold" routerLink="/">Zoorayteam</a>
             </div>
 
             <div class="block sm:hidden"></div>
 
-            <nav class="hidden sm:block">
+            <nav aria-label="Primary" class="hidden sm:block">
               <ul class="flex items-center space-x-3">
-                <li><a class="forest" routerLink="/fox-hound" routerLinkActive="active">Fox Hound</a></li>
-
-                <li *ngIf="!authService.isAuthenticated()"><a class="px-2" routerLink="login" routerLinkActive="font-semibold pb-1" [routerLinkActiveOptions]="{ exact: true }">Log In</a></li>
-                <li *ngIf="!authService.isAuthenticated()"><a class="px-2 btn-purple" routerLink="signup" routerLinkActive="font-semibold" [routerLinkActiveOptions]="{ exact: true }">Sign Up</a></li>
-                <li *ngIf="authService.isAuthenticated()"><a class="bamboo" routerLink="/pandaemonium" routerLinkActive="active">Pandaemonium</a></li>
+                <li><a class="forest" routerLink="/fox-hound" routerLinkActive="active" ariaCurrentWhenActive="page">Fox Hound</a></li>
+                <li><a class="bamboo" routerLink="/pandaemonium" routerLinkActive="active" ariaCurrentWhenActive="page">Pandaemonium</a></li>
               </ul>
             </nav>
           </div>
@@ -62,7 +58,7 @@ import { AuthService } from './services/auth.service';
       </footer>
     </div>
 
-    <div class="absolute bottom-12 w-full">
+    <div class="pointer-events-none absolute bottom-12 w-full">
       <app-alert></app-alert>
     </div>
   `
@@ -70,22 +66,11 @@ import { AuthService } from './services/auth.service';
 export class AppComponent {
   showMobileNav: boolean = false;
 
-  constructor(
-    public authService: AuthService,
-  ) { }
-
   openMobileNav(): void {
     this.showMobileNav = true;
   }
 
   closeMobileNav(): void {
     this.showMobileNav = false;
-  }
-
-  logout() {
-    this.authService.logout()
-      .subscribe(() => {
-        this.showMobileNav = false;
-      });
   }
 }

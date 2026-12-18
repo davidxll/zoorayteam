@@ -1,5 +1,5 @@
 import { NgForOf, NgIf } from '@angular/common';
-import { RouterLinkWithHref, RouterLinkActive } from '@angular/router';
+import { RouterLinkWithHref } from '@angular/router';
 import { AddRecipeToolbarComponent } from './add-recipe-toolbar/add-recipe-toolbar.component';
 import { SearchRecipeToolbarComponent } from './search-recipe-toolbar/search-recipe-toolbar.component';
 import { Component, OnInit } from '@angular/core';
@@ -9,18 +9,17 @@ import { RecipeService } from '../../services/recipe.service';
 @Component({
   selector: 'app-recipes',
   standalone: true,
-  imports: [NgIf, NgForOf, RouterLinkWithHref, RouterLinkActive, AddRecipeToolbarComponent, SearchRecipeToolbarComponent],
+  imports: [NgIf, NgForOf, RouterLinkWithHref, AddRecipeToolbarComponent, SearchRecipeToolbarComponent],
   template: `
     <section *ngIf="addRecipeModeEnabled; then addRecipeToolbar else searchRecipeToolbar"></section>
 
-    <ul class="grid grid-cols-1 flex-grow overflow-y-scroll md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 pb-4 scroll-hidden max-h-[calc(100vh-190px)] md:max-h-[calc(100vh-262px)] lg:max-h-[calc(100vh-194px)]">
-      <a
-        [routerLink]="[recipe.id, 'edit']"
-        routerLinkActive #editRecipe="routerLinkActive"
-        *ngFor="let recipe of recipes"
-        class="p-4 bg-gray-700 hover:bg-gray-500 active:bg-gray-400 rounded-md transition-all hover:ease-in hover:cursor-pointer select-none">
-        {{ recipe.name }}
-      </a>
+    <ul class="grid grid-cols-1 flex-grow overflow-y-scroll md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 pb-4 scroll-thin max-h-[calc(100vh-190px)] md:max-h-[calc(100vh-262px)] lg:max-h-[calc(100vh-194px)]">
+      <li *ngFor="let recipe of recipes">
+        <a [routerLink]="[recipe.id, 'edit']"
+           class="block h-full p-4 bg-gray-700 hover:bg-gray-500 active:bg-gray-600 rounded-md transition-all hover:ease-in hover:cursor-pointer select-none">
+          {{ recipe.name }}
+        </a>
+      </li>
     </ul>
 
     <ng-template #addRecipeToolbar>
@@ -42,7 +41,6 @@ export class RecipesComponent implements OnInit {
 
   recipes: Recipe[] = [];
   addRecipeModeEnabled: boolean = false;
-  selectedRecipe: Recipe;
 
   constructor(private recipeService: RecipeService) { }
 

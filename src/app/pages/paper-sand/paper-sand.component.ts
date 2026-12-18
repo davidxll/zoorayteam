@@ -10,7 +10,7 @@ import { makePage, nextKey } from './sand';
   template: `
     <main>
       <a routerLink="/fox-hound" aria-label="Back to Fox Hound" title="Back to Fox Hound"
-         class="fixed top-0 left-0 z-10 flex h-12 w-11 flex-col items-center justify-center text-sm text-amber-200 hover:text-amber-50">
+         class="fixed top-0 left-0 z-10 flex h-12 w-11 flex-col items-center justify-center text-sm rounded-br bg-stone-900 text-amber-200 hover:text-amber-50">
         <span class="text-2xl leading-5" aria-hidden="true">←</span>
         Back
       </a>
@@ -41,7 +41,7 @@ import { makePage, nextKey } from './sand';
                   <circle cx="54" r="1.5" fill="currentColor"/>
                 </svg>
               </div>
-              <span class="absolute right-0 bottom-0 text-xs italic opacity-60" aria-live="polite">{{ leaf.number }}</span>
+              <span class="absolute right-0 bottom-0 text-xs italic" aria-live="polite">{{ leaf.number }}</span>
             </section>
           }
         </article>

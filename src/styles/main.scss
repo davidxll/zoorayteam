@@ -3,7 +3,6 @@
 @use 'tailwindcss/utilities.css';
 @use 'button';
 @use 'toolbar';
-@use 'form';
 @use 'papyrus';
 @use 'route-themes';
 
@@ -53,11 +52,8 @@ h2 {
   scrollbar-width: thin;
 }
 
-.scroll-hidden {
-  scrollbar-width: none;
-}
-
-.scroll-thin::-webkit-scrollbar,
-.scroll-hidden::-webkit-scrollbar {
-  display: none;
+:is(a, button, input, select):focus-visible {
+  outline: 2px solid white;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 5px #111827;
 }

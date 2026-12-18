@@ -11,11 +11,11 @@ export const pandaemoniumRoutes: Routes = [
     path: '',
     component: PandaemoniumComponent,
     children: [
-      { path: 'recipe', component: RecipesComponent },
-      { path: 'recipe/:id/edit', component: RecipeDetailsComponent },
-      { path: 'shopping-cart', component: ShoppingCartComponent },
-      { path: 'ingredients', component: IngredientsComponent },
-      { path: 'weekly-menu', component: WeeklyMenuComponent },
+      { path: 'recipe', title: 'Recipes | Pandaemonium', component: RecipesComponent },
+      { path: 'recipe/:id/edit', title: 'Edit recipe | Pandaemonium', component: RecipeDetailsComponent },
+      { path: 'shopping-cart', title: 'Shopping cart | Pandaemonium', component: ShoppingCartComponent },
+      { path: 'ingredients', title: 'Ingredients | Pandaemonium', component: IngredientsComponent },
+      { path: 'weekly-menu', title: 'Weekly menu | Pandaemonium', component: WeeklyMenuComponent },
       { path: '**', redirectTo: 'recipe' },
     ]
   },

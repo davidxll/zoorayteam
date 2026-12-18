@@ -56,19 +56,4 @@ export class IngredientService {
         }),
       );
   }
-
-  updateIngredient(ingredient: Ingredient): Observable<void> {
-    return this.http.put<void>(`${this.ingredientsUrl}/${ingredient.id}`, ingredient)
-      .pipe(
-        tap(() => {
-          const result = {
-            level: 'success',
-            message: `Updated ${ingredient.name} Ingredient`,
-            icon: 'switch-vertical',
-            length: 4000
-          } as AlertMessage;
-          this.alertService.sendMessage(result);
-        })
-      );
-  }
 }

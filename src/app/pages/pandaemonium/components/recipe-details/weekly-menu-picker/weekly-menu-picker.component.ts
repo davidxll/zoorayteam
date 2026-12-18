@@ -7,9 +7,9 @@ import { WeeklyMenuItem } from '../../../models/weekly-menu.model';
   standalone: true,
   imports: [NgIf, NgForOf],
   template: `
-    <div class="hidden sm:block">
+    <div class="sr-only sm:not-sr-only">
       <section class="border-2 rounded-md border-gray-700 overflow-hidden">
-        <header class="grid text-center grid-cols-8 font-semibold bg-green-600 rounded-t-md">
+        <header class="grid text-center grid-cols-8 font-semibold bg-green-700 rounded-t-md">
           <span class="py-3 flex items-center justify-center">Weekly Menu</span>
           <span class="py-3 flex items-center justify-center" *ngFor="let item of weeklyMenu()">{{item.day}}</span>
         </header>
@@ -17,14 +17,14 @@ import { WeeklyMenuItem } from '../../../models/weekly-menu.model';
           <span class="py-3 flex items-center justify-center bg-gray-900">Lunch</span>
           <span class="py-3 flex items-center justify-center bg-gray-800" *ngFor="let item of weeklyMenu()">
             <span class="py-3 flex items-center justify-center" *ngIf="item.lunch">{{item.lunch.name}}</span>
-            <button (click)="addToLunch.emit(item)" class="btn-green-outline" *ngIf="!item.lunch">Add</button>
+            <button aria-label="Add to {{item.day}} Lunch" (click)="addToLunch.emit(item)" class="btn-green-outline" *ngIf="!item.lunch">Add</button>
           </span>
         </section>
         <section class="grid text-center grid-cols-8">
           <span class="py-3 flex items-center justify-center bg-gray-900">Dinner</span>
           <span class="py-3 flex items-center justify-center bg-gray-800" *ngFor="let item of weeklyMenu()">
             <span class="py-3 flex items-center justify-center" *ngIf="item.dinner">{{item.dinner.name}}</span>
-            <button (click)="addToDinner.emit(item)" class="btn-green-outline" *ngIf="!item.dinner">Add</button>
+            <button aria-label="Add to {{item.day}} Dinner" (click)="addToDinner.emit(item)" class="btn-green-outline" *ngIf="!item.dinner">Add</button>
           </span>
         </section>
       </section>
@@ -32,7 +32,7 @@ import { WeeklyMenuItem } from '../../../models/weekly-menu.model';
 
     <div class="block sm:hidden">
       <section class="border-2 rounded-md border-gray-700 overflow-hidden">
-        <header class="grid text-center grid-cols-3 font-semibold bg-green-600 rounded-t-md">
+        <header class="grid text-center grid-cols-3 font-semibold bg-green-700 rounded-t-md">
           <span class="py-3 flex items-center justify-center">Weekly Menu</span>
           <span class="py-3 flex items-center justify-center">Lunch</span>
           <span class="py-3 flex items-center justify-center">Dinner</span>
@@ -41,11 +41,11 @@ import { WeeklyMenuItem } from '../../../models/weekly-menu.model';
           <span class="py-3 flex items-center justify-center bg-gray-900">{{item.day}}</span>
           <span class="py-3 flex items-center justify-center bg-gray-800">
             <span class="py-3 flex items-center justify-center" *ngIf="item.lunch">{{item.lunch.name}}</span>
-            <button (click)="addToLunch.emit(item)" class="btn-green-outline" *ngIf="!item.lunch">Add</button>
+            <button aria-label="Add to {{item.day}} Lunch" (click)="addToLunch.emit(item)" class="btn-green-outline" *ngIf="!item.lunch">Add</button>
           </span>
           <span class="py-3 flex items-center justify-center bg-gray-800">
             <span class="py-3 flex items-center justify-center" *ngIf="item.dinner">{{item.dinner.name}}</span>
-            <button (click)="addToDinner.emit(item)" class="btn-green-outline" *ngIf="!item.dinner">Add</button>
+            <button aria-label="Add to {{item.day}} Dinner" (click)="addToDinner.emit(item)" class="btn-green-outline" *ngIf="!item.dinner">Add</button>
           </span>
         </section>
       </section>

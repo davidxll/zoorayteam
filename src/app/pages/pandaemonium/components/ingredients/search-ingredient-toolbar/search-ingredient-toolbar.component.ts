@@ -17,10 +17,10 @@ import { Component, output } from '@angular/core';
           [ngModel]="searchText"
           (ngModelChange)="onSearchTextChange($event)"
           type="text"
-          placeholder="Search for an ingredient...">
+          aria-label="Search ingredient" placeholder="Search for an ingredient...">
       </div>
 
-      <button class="btn-green" (click)="onAddClicked()">
+      <button aria-label="Add ingredient" class="btn-green" (click)="onAddClicked()">
         <svg xmlns="http://www.w3.org/2000/svg" fill="none" class="w-6 h-6" viewBox="0 0 24 24" stroke="currentColor">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
         </svg>

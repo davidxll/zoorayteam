@@ -17,9 +17,9 @@ import { MealType, WeeklyMenuItem } from '../../models/weekly-menu.model';
       <div class="mb-1 pb-3">
         <div class="flex flex-wrap justify-between">
           <input
-            class="bg-transparent border-0 text-3xl font-semibold sm:mr-2 py-0 pl-0 border-transparent border-b-2 focus:border-green-500 hover:cursor-pointer focus:cursor-text focus:outline-none box-content w-80 sm:flex-grow max-w-xl focus:ring-0 transition-all ease-in-out"
+            class="bg-transparent placeholder:text-gray-300 border-0 text-3xl font-semibold sm:mr-2 py-0 pl-0 border-transparent border-b-2 focus:border-green-500 hover:cursor-pointer focus:cursor-text focus:outline-none box-content w-80 sm:flex-grow max-w-xl focus:ring-0 transition-all ease-in-out"
             type="text"
-            placeholder="Enter recipe name..."
+            aria-label="recipe name" placeholder="Enter recipe name..."
             [(ngModel)]="recipe.name">
 
           <div class="btn-container-desktop self-start">
@@ -29,10 +29,10 @@ import { MealType, WeeklyMenuItem } from '../../models/weekly-menu.model';
           </div>
         </div>
 
-        <input class="bg-transparent border-0 pt-0 pl-0 border-transparent border-b-2 resize-none text-gray-300 w-full hover:cursor-pointer focus:cursor-text focus:border-green-500 focus:outline-none focus:ring-0 max-w-[600px]" placeholder="Enter recipe description here..." />
+        <input class="bg-transparent placeholder:text-gray-300 border-0 pt-0 pl-0 border-transparent border-b-2 resize-none text-gray-300 w-full hover:cursor-pointer focus:cursor-text focus:border-green-500 focus:outline-none focus:ring-0 max-w-[600px]" aria-label="Recipe description" placeholder="Enter recipe description here..." />
       </div>
 
-      <div class="flex-grow overflow-y-scroll pb-4 scroll-hidden max-h-[calc(100vh-294px)] md:max-h-[calc(100vh-306px)] lg:max-h-[calc(100vh-265px)]">
+      <div class="flex-grow overflow-y-scroll pb-4 scroll-thin max-h-[calc(100vh-294px)] md:max-h-[calc(100vh-306px)] lg:max-h-[calc(100vh-265px)]">
         <section class="mb-8">
           <app-ingredient-selector
             [ingredientList]="recipe ? recipe.ingredients : []"
@@ -63,7 +63,6 @@ import { MealType, WeeklyMenuItem } from '../../models/weekly-menu.model';
 export class RecipeDetailsComponent implements OnInit {
   recipe: RecipeDetails;
   weeklyMenu: WeeklyMenuItem[];
-  recipeDescriptionEditText: string;
 
   constructor(
     private recipeService: RecipeService,

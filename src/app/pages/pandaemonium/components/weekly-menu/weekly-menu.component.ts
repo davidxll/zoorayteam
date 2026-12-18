@@ -13,7 +13,7 @@ import { WeeklyMenuService } from '../../services/weekly-menu.service';
       <span></span>
       <button class="btn-green" (click)="clearWeeklyMenu()">Clear</button>
     </div>
-    <div class="grid grid-cols-1 overflow-y-scroll md:grid-cols-2 gap-3 mb-4 scroll-hidden max-h-[calc(100vh-256px)] md:max-h-[calc(100vh-208px)]">
+    <div class="grid grid-cols-1 overflow-y-scroll md:grid-cols-2 gap-3 mb-4 scroll-thin max-h-[calc(100vh-256px)] md:max-h-[calc(100vh-208px)]">
       <app-daily-menu
         *ngFor="let item of weeklyMenu"
         [weekday]="item.day"
@@ -46,6 +46,6 @@ export class WeeklyMenuComponent implements OnInit {
     });
 
     this.weeklyMenuService.updateWeeklyMenu(this.weeklyMenu)
-      .subscribe(_ => this.getWeeklyMenu());
+      .subscribe(() => this.getWeeklyMenu());
   }
 }

@@ -8,8 +8,8 @@ import { BookLinkComponent } from '../book-link.component';
   imports: [RouterLinkWithHref, BookLinkComponent],
   template: `
     <main class="mx-auto flex min-h-[75vh] max-w-5xl flex-col-reverse items-center justify-center gap-8 px-5 py-10 text-center md:flex-row md:justify-between md:text-left">
-      <div>
-        <h1 class="text-5xl font-bold tracking-tight sm:text-7xl lg:text-8xl">Zoorayteam</h1>
+      <div class="rounded-xl bg-white/80 p-4">
+        <h1 class="text-4xl font-bold tracking-tight sm:text-7xl lg:text-8xl">Zoorayteam</h1>
         <p class="mb-3 text-xl font-medium text-emerald-800 sm:text-2xl">
           A showroom for an Angular project.
         </p>

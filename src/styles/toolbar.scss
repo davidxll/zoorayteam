@@ -8,6 +8,7 @@
 .toolbar-input {
   @apply
     flex
+    min-w-0
     w-full
     mr-1
     items-center
@@ -20,6 +21,7 @@
       border-0
       rounded-md
       sm:rounded-l-none
+      min-w-0
       flex-grow
       text-gray-900
       font-medium
@@ -29,7 +31,7 @@
 
     &::placeholder {
       @apply
-        text-gray-400
+        text-gray-600
         font-normal
       ;
     }
@@ -55,7 +57,7 @@
 
 .toolbar-icon-green {
   @extend .toolbar-icon;
-  @apply bg-green-600;
+  @apply bg-green-700;
 }
 
 .toolbar-icon-blue {
