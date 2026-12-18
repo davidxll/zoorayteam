@@ -6,6 +6,7 @@
     "start": "ng serve",
     "start:dev": "ng serve --proxy-config proxy.conf.json",
     "build": "ng build",
+    "build:pages": "ng build --configuration production,pages",
     "watch": "ng build --watch --configuration development",
     "test": "ng test"
   },

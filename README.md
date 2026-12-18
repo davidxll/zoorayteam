@@ -7,14 +7,14 @@ This Angular 20 frontend has two main sections.
 
 ## Run locally
 
-Install Node.js and npm, then run these commands from the repository root.
+Use Node.js 22.12+ in the 22.x series to match CI. Run these commands from the repository root.
 
 ```sh
 npm ci
 npm run start:dev
 ```
 
-Open [localhost:4200](http://localhost:4200). The development server reloads the page when you edit source files.
+Open [localhost:4200](http://localhost:4200). Angular CLI runs Vite for development and uses esbuild for production bundles.
 
 ### Connect the API
 
@@ -31,8 +31,17 @@ If your backend runs elsewhere, change `target` in [proxy.conf.json](proxy.conf.
 
 | Command | What it does |
 | --- | --- |
-| `npm run build` | Creates an optimized build in `dist/` that uses `https://api.serodev.com`. |
+| `npm run build` | Creates an optimized build in `dist/browser/` that uses `https://api.serodev.com`. |
+| `npm run build:pages` | Builds for `/zoorayteam/` with hash routing in `dist/browser/`. |
 | `npm run watch` | Rebuilds the development bundle when files change. |
 | `npm test` | Starts the Karma test runner with Jasmine and Chrome. |
 
 The repository currently contains no `*.spec.ts` test files.
+
+## Publish to GitHub Pages
+
+1. In the repository, open **Settings → Pages → Build and deployment** and select **GitHub Actions** as the source.
+2. Push to `main` or run **Deploy to GitHub Pages** from the Actions tab. The workflow reads the site's base path from GitHub and deploys with the built-in token.
+3. Open the URL shown by the deployment. The default Kitchen link is [davidxll.github.io/zoorayteam/#/kitchen](https://davidxll.github.io/zoorayteam/#/kitchen). The hash keeps refreshes on the static entry page.
+
+Pages hosts only the frontend. For authentication and recipe requests, the production API must allow the published site's origin (by default `https://davidxll.github.io`) through CORS.

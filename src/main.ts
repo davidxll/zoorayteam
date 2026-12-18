@@ -1,15 +1,21 @@
 import { HttpClientModule } from '@angular/common/http';
 import { enableProdMode, importProvidersFrom } from '@angular/core';
 import { bootstrapApplication } from '@angular/platform-browser';
-import { provideRouter } from '@angular/router';
+import { provideRouter, withHashLocation } from '@angular/router';
 import { AppComponent } from './app/app.component';
 import { routes } from './app/app.routes';
 import { production } from './app/api';
+
+declare const GITHUB_PAGES: boolean;
+const pages = typeof GITHUB_PAGES !== 'undefined' && GITHUB_PAGES;
 
 if (production) {
   enableProdMode();
 }
 
 bootstrapApplication(AppComponent, {
-  providers: [importProvidersFrom(HttpClientModule), provideRouter(routes)]
+  providers: [
+    importProvidersFrom(HttpClientModule),
+    pages ? provideRouter(routes, withHashLocation()) : provideRouter(routes)
+  ]
 }).catch(err => console.error(err));
