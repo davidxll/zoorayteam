@@ -3,43 +3,67 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [main]
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: github-pages
-  cancel-in-progress: false
+  group: github-pages-${{ github.event.pull_request.number || 'publish' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: windows-latest
+    timeout-minutes: 20
     permissions:
       contents: read
       pages: read
     steps:
       - name: Configure Git for SHA-256 repositories
-        run: git config --global init.defaultObjectFormat sha256
-      - uses: actions/checkout@v4
+        run: |
+          if ($env:GITHUB_SHA.Length -eq 64) { git config --global init.defaultObjectFormat sha256 }
+      - uses: actions/checkout@v6
         with:
-          fetch-depth: 0
-      - uses: actions/setup-node@v4
+          persist-credentials: false
+      - uses: actions/setup-node@v6
         with:
-          node-version: 22
+          node-version-file: .nvmrc
           cache: npm
+      - name: Install locked dependencies
+        run: |
+          node --version
+          npm --version
+          npm ci
       - uses: actions/configure-pages@v5
+        if: github.event_name != 'pull_request'
         id: pages
-      - run: npm ci
-      - run: npm run build:pages -- --base-href "$BASE_PATH/"
+      - name: Build and smoke-test the Pages site
         env:
-          BASE_PATH: ${{ steps.pages.outputs.base_path }}
+          BASE_PATH: ${{ github.event_name == 'pull_request' && format('/{0}', github.event.repository.name) || steps.pages.outputs.base_path }}
+        run: |
+          $base = ([string]$env:BASE_PATH).TrimEnd('/') + '/'
+          npm run build:pages -- --base-href "$base"
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+
+          $html = Get-Content dist/browser/index.html -Raw
+          if (!$html.Contains("<base href=`"$base`">")) { throw "Expected base href $base" }
+          foreach ($bundle in 'main-*.js', 'styles-*.css') {
+            $file = Get-Item "dist/browser/$bundle" -ErrorAction Stop
+            if (!$file.Length -or !$html.Contains($file.Name)) { throw "Invalid bundle $bundle" }
+          }
+          Get-Content dist/browser/assets/mock/recipe-book.json -Raw | ConvertFrom-Json | Out-Null
       - uses: actions/upload-pages-artifact@v3
+        if: github.event_name != 'pull_request'
         with:
           path: dist/browser
 
   deploy:
+    if: github.event_name != 'pull_request'
     needs: build
+    timeout-minutes: 15
     runs-on: ubuntu-latest
     permissions:
       pages: write

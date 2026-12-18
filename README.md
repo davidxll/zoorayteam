@@ -7,7 +7,7 @@ This Angular 22 frontend has two main sections.
 
 ## Run locally
 
-Use Node.js 22.22.3 or newer in the 22.x series to match CI. Run these commands from the repository root.
+Use the Node.js 24 LTS version pinned in `.nvmrc` with npm 11 to match CI. Run these commands from the repository root.
 
 ```sh
 npm ci
@@ -31,6 +31,8 @@ The shopping cart totals ingredients by name and unit across scheduled meals. Wi
 | `npm run watch` | Rebuilds the development bundle when files change. |
 
 ## Publish to GitHub Pages
+
+Pull requests targeting `main` build and smoke-test the site without publishing it.
 
 1. In the repository, open **Settings → Pages → Build and deployment** and select **GitHub Actions** as the source.
 2. Push to `main` or run **Deploy to GitHub Pages** from the Actions tab. The workflow reads the site's base path from GitHub and deploys with the built-in token.
