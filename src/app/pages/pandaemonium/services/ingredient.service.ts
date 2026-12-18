@@ -39,7 +39,7 @@ export class IngredientService {
   }
 
   searchIngredients(searchText: string): Observable<Ingredient[]> {
-    return this.http.get<Ingredient[]>(`${this.ingredientsUrl}/search?name=${searchText}`);
+    return this.http.get<Ingredient[]>(`${this.ingredientsUrl}/search`, { params: { name: searchText } });
   }
 
   deleteIngredient(ingredientId: number): Observable<void> {

@@ -11,7 +11,7 @@ import { WeeklyMenuService } from '../../services/weekly-menu.service';
   template: `
     <div class="toolbar mb-4">
       <span></span>
-      <button class="btn-green" (click)="clearWeeklyMenu()">Clear</button>
+      <button class="btn-green" [disabled]="!weeklyMenu.length" (click)="clearWeeklyMenu()">Clear</button>
     </div>
     <div class="grid grid-cols-1 overflow-y-scroll md:grid-cols-2 gap-3 mb-4 scroll-thin max-h-[calc(100vh-256px)] md:max-h-[calc(100vh-208px)]">
       <app-daily-menu
@@ -25,7 +25,7 @@ import { WeeklyMenuService } from '../../services/weekly-menu.service';
 })
 export class WeeklyMenuComponent implements OnInit {
 
-  weeklyMenu: WeeklyMenuItem[];
+  weeklyMenu: WeeklyMenuItem[] = [];
 
   constructor(private weeklyMenuService: WeeklyMenuService) { }
 
@@ -40,12 +40,8 @@ export class WeeklyMenuComponent implements OnInit {
   }
 
   clearWeeklyMenu(): void {
-    this.weeklyMenu.forEach(wmi => {
-      wmi.lunch = null;
-      wmi.dinner = null;
-    });
-
-    this.weeklyMenuService.updateWeeklyMenu(this.weeklyMenu)
+    const cleared = this.weeklyMenu.map(item => ({ ...item, lunch: null, dinner: null }));
+    this.weeklyMenuService.updateWeeklyMenu(cleared)
       .subscribe(() => this.getWeeklyMenu());
   }
 }

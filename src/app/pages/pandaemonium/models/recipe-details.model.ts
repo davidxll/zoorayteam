@@ -2,6 +2,7 @@ import { Ingredient } from "./ingredient.model";
 import { Recipe } from "./recipe.model";
 
 export class RecipeDetails extends Recipe {
+  description?: string;
   ingredients: RecipeIngredient[];
 }
 

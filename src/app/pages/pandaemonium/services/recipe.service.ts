@@ -45,7 +45,7 @@ export class RecipeService {
   }
 
   searchRecipes(searchText: string): Observable<Recipe[]> {
-    return this.http.get<Recipe[]>(`${this.recipesUrl}/search?name=${searchText}`);
+    return this.http.get<Recipe[]>(`${this.recipesUrl}/search`, { params: { name: searchText } });
   }
 
   deleteRecipe(recipeId: number): Observable<void> {
