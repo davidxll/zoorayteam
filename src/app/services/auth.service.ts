@@ -3,7 +3,7 @@ import { Injectable } from '@angular/core';
 import { Router } from '@angular/router';
 import { Observable } from 'rxjs';
 import { tap } from 'rxjs/operators';
-import { environment } from 'src/environments/environment';
+import { authEndpoint } from 'src/app/api';
 import { AlertMessage } from '../models/alert-message.model';
 import { User } from '../models/user.model';
 import { AlertService } from './alert.service';
@@ -12,7 +12,7 @@ import { AlertService } from './alert.service';
   providedIn: 'root'
 })
 export class AuthService {
-  private authUrl = `${environment.authEndpoint}`;
+  private authUrl = authEndpoint;
 
   constructor(
     private http: HttpClient,

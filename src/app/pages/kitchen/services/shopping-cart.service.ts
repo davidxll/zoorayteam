@@ -1,7 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
-import { environment } from 'src/environments/environment';
+import { recipeBookEndpoint } from 'src/app/api';
 import { ShoppingList } from '../models/shopping-list.model';
 
 @Injectable({
@@ -9,7 +9,7 @@ import { ShoppingList } from '../models/shopping-list.model';
 })
 export class ShoppingCartService {
 
-  private shoppingCartUrl = `${environment.recipeBookEndpoint}/shoppingcart`
+  private shoppingCartUrl = `${recipeBookEndpoint}/shoppingcart`
 
   constructor(
     private http: HttpClient

@@ -4,9 +4,9 @@ import { bootstrapApplication } from '@angular/platform-browser';
 import { provideRouter } from '@angular/router';
 import { AppComponent } from './app/app.component';
 import { routes } from './app/app.routes';
-import { environment } from './environments/environment';
+import { production } from './app/api';
 
-if (environment.production) {
+if (production) {
   enableProdMode();
 }
 

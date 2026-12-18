@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { WeeklyMenuItem } from '../models/weekly-menu.model';
-import { environment } from 'src/environments/environment';
+import { recipeBookEndpoint } from 'src/app/api';
 import { AlertService } from 'src/app/services/alert.service';
 import { AlertMessage } from 'src/app/models/alert-message.model';
 import { tap } from 'rxjs/operators';
@@ -12,7 +12,7 @@ import { tap } from 'rxjs/operators';
 })
 export class WeeklyMenuService {
   
-  private weeklyMenuUrl = `${environment.recipeBookEndpoint}/weeklymenu`
+  private weeklyMenuUrl = `${recipeBookEndpoint}/weeklymenu`
 
   constructor(
     private http: HttpClient,

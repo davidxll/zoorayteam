@@ -36,24 +36,6 @@ import { AuthService } from './services/auth.service';
                     Kitchen
                   </div>
                 </a></li>
-                <li *ngIf="!authService.isAuthenticated()"><a (click)="closeMobileNav()" class="block rounded-md p-2" routerLink="login" routerLinkActive="font-semibold bg-purple-600 text-white">
-                  <div class="flex items-center">
-                    <img class="h-6 w-6 mr-3" src="./assets/icons/login.svg" alt="Log In icon">
-                    Log In
-                  </div>
-                </a></li>
-                <li *ngIf="!authService.isAuthenticated()"><a (click)="closeMobileNav()" class="block rounded-md p-2" routerLink="signup" routerLinkActive="font-semibold bg-purple-600 text-white">
-                  <div class="flex items-center">
-                    <img class="h-6 w-6 mr-3" src="./assets/icons/add-user.svg" alt="Sign Up icon">
-                    Sign Up
-                  </div>
-                </a></li>
-                <li *ngIf="authService.isAuthenticated()"><button (click)="logout()" class="block rounded-md p-2">
-                  <div class="flex items-center">
-                    <img class="h-6 w-6 mr-3" src="./assets/icons/logout.svg" alt="Log out icon">
-                    Log out
-                  </div>
-                </button></li>
               </ul>
             </div>
 
@@ -71,7 +53,6 @@ import { AuthService } from './services/auth.service';
                 <li *ngIf="!authService.isAuthenticated()"><a class="px-2" routerLink="login" routerLinkActive="font-semibold pb-1" [routerLinkActiveOptions]="{ exact: true }">Log In</a></li>
                 <li *ngIf="!authService.isAuthenticated()"><a class="px-2 btn-purple" routerLink="signup" routerLinkActive="font-semibold" [routerLinkActiveOptions]="{ exact: true }">Sign Up</a></li>
                 <li *ngIf="authService.isAuthenticated()"><a class="px-2" routerLink="kitchen" routerLinkActive="font-semibold pb-1">Kitchen</a></li>
-                <li *ngIf="authService.isAuthenticated()"><button class="px-2" (click)="logout()">Logout</button></li>
               </ul>
             </nav>
           </div>

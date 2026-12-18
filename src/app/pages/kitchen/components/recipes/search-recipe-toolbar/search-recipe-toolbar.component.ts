@@ -1,5 +1,5 @@
 import { FormsModule } from '@angular/forms';
-import { Component, EventEmitter, Output } from '@angular/core';
+import { Component, output } from '@angular/core';
 
 @Component({
   selector: 'app-search-recipe-toolbar',
@@ -30,8 +30,8 @@ import { Component, EventEmitter, Output } from '@angular/core';
 })
 export class SearchRecipeToolbarComponent {
 
-  @Output() search = new EventEmitter<string>();
-  @Output() addClick = new EventEmitter<void>();
+  readonly search = output<string>();
+  readonly addClick = output<void>();
 
   searchText: string;
 

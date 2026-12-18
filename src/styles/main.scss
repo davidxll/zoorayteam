@@ -1,9 +1,9 @@
-@import 'tailwindcss/base';
-@import 'tailwindcss/components';
-@import 'tailwindcss/utilities';
-@import './button.scss';
-@import './toolbar.scss';
-@import './form.scss';
+@use 'tailwindcss/base.css';
+@use 'tailwindcss/components.css';
+@use 'tailwindcss/utilities.css';
+@use 'button';
+@use 'toolbar';
+@use 'form';
 
 body:before {
   @apply bg-gray-800;

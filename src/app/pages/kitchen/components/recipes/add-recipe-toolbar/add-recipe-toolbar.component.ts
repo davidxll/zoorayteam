@@ -1,5 +1,5 @@
 import { FormsModule } from '@angular/forms';
-import { Component, EventEmitter, Output } from '@angular/core';
+import { Component, output } from '@angular/core';
 
 @Component({
   selector: 'app-add-recipe-toolbar',
@@ -29,8 +29,8 @@ import { Component, EventEmitter, Output } from '@angular/core';
   `
 })
 export class AddRecipeToolbarComponent {
-  @Output() add = new EventEmitter<string>();
-  @Output() cancel = new EventEmitter<string>();
+  readonly add = output<string>();
+  readonly cancel = output<void>();
 
   recipeName: string;
 

@@ -1,4 +1,38 @@
 # Home Automation
 
-UI for Home Automation built in Angular
+This Angular 20 frontend has two main sections.
 
+- [Kitchen](http://localhost:4200/kitchen) opens the recipe list and includes a recipe editor, ingredients, a weekly menu, and a shopping cart.
+- [Library](http://localhost:4200/library) opens the books view and includes pages for patrons and libraries.
+
+## Run locally
+
+Install Node.js and npm, then run these commands from the repository root.
+
+```sh
+npm ci
+npm run start:dev
+```
+
+Open [localhost:4200](http://localhost:4200). The development server reloads the page when you edit source files.
+
+### Connect the API
+
+Authentication and recipe requests need a separate backend. By default, the development proxy forwards requests to `http://localhost:8080` and strips the `/api` prefix.
+
+| Frontend path | Backend path |
+| --- | --- |
+| `/api/auth` | `/auth` |
+| `/api/recipe-book` | `/recipe-book` |
+
+If your backend runs elsewhere, change `target` in [proxy.conf.json](proxy.conf.json) and restart the development server. Use `npm start` to serve the UI without the proxy.
+
+## Build and test
+
+| Command | What it does |
+| --- | --- |
+| `npm run build` | Creates an optimized build in `dist/` that uses `https://api.serodev.com`. |
+| `npm run watch` | Rebuilds the development bundle when files change. |
+| `npm test` | Starts the Karma test runner with Jasmine and Chrome. |
+
+The repository currently contains no `*.spec.ts` test files.

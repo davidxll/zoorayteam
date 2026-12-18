@@ -1,6 +1,6 @@
 import { NgForOf } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { Component, EventEmitter, Input, OnChanges, Output } from '@angular/core';
+import { Component, input, OnChanges, output } from '@angular/core';
 import { Ingredient } from '../../../models/ingredient.model';
 import { RecipeIngredient } from '../../../models/recipe-details.model';
 import { IngredientService } from '../../../services/ingredient.service';
@@ -41,7 +41,7 @@ import { IngredientService } from '../../../services/ingredient.service';
       <aside class="bg-gray-800 rounded-md p-3 border-2 border-gray-700 lg:col-span-6 col-span-12">
         <h2 class="text-lg font-semibold">Ingredient List</h2>
         <ul>
-          <li class="flex justify-end items-center mb-1 group" *ngFor="let recipeIngreident of ingredientList">
+          <li class="flex justify-end items-center mb-1 group" *ngFor="let recipeIngreident of ingredientList()">
             <input type="number" class="w-16 mr-2 p-2 bg-gray-900 border-2 border-gray-800 rounded-md" [(ngModel)]="recipeIngreident.amount">
             <input class="w-36 mr-5 p-2 bg-gray-900 border-2 border-gray-800 rounded-md" [(ngModel)]="recipeIngreident.unitOfMeasure">
             <span class="flex-grow mr-4">{{recipeIngreident.ingredient.name}}</span>
@@ -58,8 +58,8 @@ import { IngredientService } from '../../../services/ingredient.service';
 })
 export class IngredientSelectorComponent implements OnChanges {
 
-  @Input() ingredientList: RecipeIngredient[];
-  @Output() onIngredientListChange = new EventEmitter<RecipeIngredient[]>();
+  readonly ingredientList = input.required<RecipeIngredient[]>();
+  readonly onIngredientListChange = output<RecipeIngredient[]>();
 
   searchText: string
   searchResult: Ingredient[]
@@ -67,7 +67,7 @@ export class IngredientSelectorComponent implements OnChanges {
   constructor(private ingredientService: IngredientService) { }
 
   ngOnChanges(): void {
-    this.getTopFiveIngredient();
+    this.onSearchTextChange(this.searchText);
   }
 
   getTopFiveIngredient(): void {
@@ -90,22 +90,21 @@ export class IngredientSelectorComponent implements OnChanges {
     const recipeIngredient = new RecipeIngredient();
     recipeIngredient.ingredient = ingredient;
 
-    this.ingredientList.push(recipeIngredient);
     this.searchResult = this.searchResult.filter(r => ingredient.id !== r.id);
-    this.onIngredientListChange.emit(this.ingredientList);
+    this.onIngredientListChange.emit([...this.ingredientList(), recipeIngredient]);
   }
 
   filterSearchResultByRecipeIngredients(ingredients: Ingredient[]): Ingredient[] {
     return ingredients
-      .filter(i => !this.ingredientList
+      .filter(i => !this.ingredientList()
         .map(i => i.ingredient.id)
         .includes(i.id))
       .splice(0, 5);
   }
 
   deleteIngredientFromList(recipeIngredient: RecipeIngredient): void {
-    this.onSearchTextChange(this.searchText);
-    this.ingredientList = this.ingredientList.filter(r => recipeIngredient.ingredient.id !== r.ingredient.id);
-    this.onIngredientListChange.emit(this.ingredientList);
+    this.onIngredientListChange.emit(
+      this.ingredientList().filter(r => recipeIngredient.ingredient.id !== r.ingredient.id)
+    );
   }
 }

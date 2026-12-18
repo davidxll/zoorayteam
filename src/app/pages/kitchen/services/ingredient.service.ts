@@ -2,7 +2,7 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { Ingredient } from '../models/ingredient.model';
-import { environment } from 'src/environments/environment';
+import { recipeBookEndpoint } from 'src/app/api';
 import { tap } from 'rxjs/operators';
 import { AlertMessage } from 'src/app/models/alert-message.model';
 import { AlertService } from 'src/app/services/alert.service';
@@ -12,7 +12,7 @@ import { AlertService } from 'src/app/services/alert.service';
 })
 export class IngredientService {
 
-  private ingredientsUrl = `${environment.recipeBookEndpoint}/ingredient`
+  private ingredientsUrl = `${recipeBookEndpoint}/ingredient`
 
   constructor(
     private http: HttpClient,

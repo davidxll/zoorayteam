@@ -45,8 +45,4 @@ import { Component } from '@angular/core';
     </div>
   `
 })
-export class KitchenComponent {
-
-  constructor() { }
-
-}
+export class KitchenComponent {}

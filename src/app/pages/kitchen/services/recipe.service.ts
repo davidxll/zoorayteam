@@ -4,7 +4,7 @@ import { Observable } from 'rxjs';
 import { tap } from 'rxjs/operators';
 import { AlertMessage } from 'src/app/models/alert-message.model';
 import { AlertService } from 'src/app/services/alert.service';
-import { environment } from 'src/environments/environment';
+import { recipeBookEndpoint } from 'src/app/api';
 import { RecipeDetails } from '../models/recipe-details.model';
 import { Recipe } from '../models/recipe.model';
 
@@ -13,7 +13,7 @@ import { Recipe } from '../models/recipe.model';
 })
 export class RecipeService {
 
-  private recipesUrl = `${environment.recipeBookEndpoint}/recipe`
+  private recipesUrl = `${recipeBookEndpoint}/recipe`
 
   constructor(
     private http: HttpClient,

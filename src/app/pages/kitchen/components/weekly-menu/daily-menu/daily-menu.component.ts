@@ -1,13 +1,11 @@
-import { FormsModule } from '@angular/forms';
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, input } from '@angular/core';
 
 @Component({
   selector: 'app-daily-menu',
   standalone: true,
-  imports: [FormsModule],
   template: `
     <div class="bg-gray-700 rounded-md p-6">
-      <h3 class="text-lg font-semibold mb-5 text-center">{{weekday}}</h3>
+      <h3 class="text-lg font-semibold mb-5 text-center">{{ weekday() }}</h3>
       <div class="flex flex-col">
         <div class="flex items-center flex-grow">
           <label class="flex w-10 h-10 justify-center items-center bg-green-600 rounded-l" for="lunch">
@@ -20,7 +18,7 @@ import { Component, EventEmitter, Input, Output } from '@angular/core';
             type="text"
             name="lunch"
             readonly
-            [(ngModel)]="lunch"
+            [value]="lunch() ?? ''"
             placeholder="Click to select a lunch recipe..."/>
         </div>
 
@@ -34,7 +32,7 @@ import { Component, EventEmitter, Input, Output } from '@angular/core';
             class="border-0 rounded-r flex-grow text-gray-700 hover:cursor-pointer active:bg-gray-200"
             type="text"
             name="dinner"
-            [(ngModel)]="dinner"
+            [value]="dinner() ?? ''"
             readonly
             placeholder="Click to select a dinner recipe..."/>
         </div>
@@ -43,11 +41,7 @@ import { Component, EventEmitter, Input, Output } from '@angular/core';
   `
 })
 export class DailyMenuComponent {
-
-  @Input() weekday: string
-  @Input() lunch: string | undefined
-  @Input() dinner: string | undefined
-
-  constructor() { }
-
+  readonly weekday = input.required<string>();
+  readonly lunch = input<string>();
+  readonly dinner = input<string>();
 }
