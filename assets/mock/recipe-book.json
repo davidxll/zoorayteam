@@ -1,0 +1,78 @@
+{
+  "ingredients": [
+    {
+      "id": 1,
+      "name": "Egg"
+    },
+    {
+      "id": 2,
+      "name": "Bread"
+    }
+  ],
+  "recipes": [
+    {
+      "id": 1,
+      "name": "Eggs on toast",
+      "ingredients": [
+        {
+          "id": 1,
+          "amount": 2,
+          "unitOfMeasure": "Unit",
+          "ingredient": {
+            "id": 1,
+            "name": "Egg"
+          }
+        },
+        {
+          "id": 2,
+          "amount": 2,
+          "unitOfMeasure": "slice",
+          "ingredient": {
+            "id": 2,
+            "name": "Bread"
+          }
+        }
+      ]
+    }
+  ],
+  "menu": [
+    {
+      "day": "Monday",
+      "lunch": {
+        "id": 1,
+        "name": "Eggs on toast"
+      },
+      "dinner": null
+    },
+    {
+      "day": "Tuesday",
+      "lunch": null,
+      "dinner": null
+    },
+    {
+      "day": "Wednesday",
+      "lunch": null,
+      "dinner": null
+    },
+    {
+      "day": "Thursday",
+      "lunch": null,
+      "dinner": null
+    },
+    {
+      "day": "Friday",
+      "lunch": null,
+      "dinner": null
+    },
+    {
+      "day": "Saturday",
+      "lunch": null,
+      "dinner": null
+    },
+    {
+      "day": "Sunday",
+      "lunch": null,
+      "dinner": null
+    }
+  ]
+}

@@ -33,7 +33,7 @@
               "src/favicon.ico",
               {
                 "glob": "**/*",
-                "input": "src/assets",
+                "input": "assets",
                 "output": "assets",
                 "ignore": ["img/hardcore.png", "img/logo.png", "img/logo_original.png"]
               }

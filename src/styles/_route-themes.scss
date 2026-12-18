@@ -1,6 +1,6 @@
 
 .app-shell:has(app-pandaemonium) {
-  --spots: url('../assets/img/dalmatian.svg');
+  --spots: url('../../assets/img/dalmatian.svg');
   background: #18181b;
 
   > header {
@@ -18,7 +18,7 @@
 }
 
 .app-shell:has(app-fox-hound) {
-  --camo: url('../assets/img/field-camo.svg');
+  --camo: url('../../assets/img/field-camo.svg');
   background: #304636;
 
   > header {

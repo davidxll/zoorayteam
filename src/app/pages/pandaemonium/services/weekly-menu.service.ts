@@ -1,8 +1,7 @@
+import { RecipeBookStore } from './recipe-book.store';
 import { Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { WeeklyMenuItem } from '../models/weekly-menu.model';
-import { recipeBookEndpoint } from 'src/app/api';
 import { AlertService } from 'src/app/services/alert.service';
 import { AlertMessage } from 'src/app/models/alert-message.model';
 import { tap } from 'rxjs/operators';
@@ -11,20 +10,23 @@ import { tap } from 'rxjs/operators';
   providedIn: 'root'
 })
 export class WeeklyMenuService {
-  
-  private weeklyMenuUrl = `${recipeBookEndpoint}/weeklymenu`
-
   constructor(
-    private http: HttpClient,
+    private store: RecipeBookStore,
     private alertService: AlertService
   ) { }
 
   getWeeklyMenu(): Observable<WeeklyMenuItem[]> {
-    return this.http.get<WeeklyMenuItem[]>(this.weeklyMenuUrl);
+    return this.store.read(book => book.menu);
   }
 
   updateWeeklyMenu(weeklyMenu: WeeklyMenuItem[]): Observable<void> {
-    return this.http.put<void>(this.weeklyMenuUrl, weeklyMenu)
+    return this.store.update(book => {
+      book.menu = weeklyMenu.map(({ day, lunch, dinner }) => ({
+        day,
+        lunch: lunch && { id: lunch.id, name: lunch.name },
+        dinner: dinner && { id: dinner.id, name: dinner.name }
+      }));
+    })
       .pipe(
         tap(() => {
           const result = {

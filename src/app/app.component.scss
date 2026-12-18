@@ -12,15 +12,15 @@
   content: '';
   width: 34px;
   height: 32px;
-  background: url('../assets/icons/forest.svg') center / contain no-repeat;
+  background: url('../../assets/icons/forest.svg') center / contain no-repeat;
 }
-.bamboo::before { background-image: url('../assets/icons/bamboo.svg'); }
+.bamboo::before { background-image: url('../../assets/icons/bamboo.svg'); }
 .bamboo:hover, .forest:hover, .active { background-color: #ffffff18; }
 .active { box-shadow: inset 0 -2px currentColor; }
 .grid:has(app-home) { background: #084936; }
 .grid > div:has(app-home) {
   color: #073f32;
-  background: url('../assets/img/green-hills.svg') center bottom / max(100%, 620px) auto no-repeat,
+  background: url('../../assets/img/green-hills.svg') center bottom / max(100%, 620px) auto no-repeat,
               radial-gradient(circle at 76% 38%, #fffed1 0 12%, transparent 33%),
               linear-gradient(145deg, #aff0c7, #eeffc7 55%, #87d9ad);
 }

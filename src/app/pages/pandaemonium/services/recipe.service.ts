@@ -1,10 +1,9 @@
-import { HttpClient } from '@angular/common/http';
+import { RecipeBookStore, nextId } from './recipe-book.store';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { tap } from 'rxjs/operators';
 import { AlertMessage } from 'src/app/models/alert-message.model';
 import { AlertService } from 'src/app/services/alert.service';
-import { recipeBookEndpoint } from 'src/app/api';
 import { RecipeDetails } from '../models/recipe-details.model';
 import { Recipe } from '../models/recipe.model';
 
@@ -13,24 +12,27 @@ import { Recipe } from '../models/recipe.model';
 })
 export class RecipeService {
 
-  private recipesUrl = `${recipeBookEndpoint}/recipe`
-
   constructor(
-    private http: HttpClient,
+    private store: RecipeBookStore,
     private alertService: AlertService
   ) { }
 
   getRecipes(): Observable<Recipe[]> {
-    return this.http.get<Recipe[]>(this.recipesUrl);
-    
+    return this.store.read(book => book.recipes);
   }
 
   getRecipesDetails(recipeId: number): Observable<RecipeDetails> {
-    return this.http.get<RecipeDetails>(`${this.recipesUrl}/${recipeId}`);
+    return this.store.read(book => {
+      const recipe = book.recipes.find(item => item.id === recipeId);
+      if (!recipe) throw new Error('Recipe not found');
+      return recipe;
+    });
   }
 
   addRecipe(recipeName: string): Observable<void> {
-    return this.http.post<void>(this.recipesUrl, { name: recipeName })
+    return this.store.update(book => {
+      book.recipes.push({ id: nextId(book.recipes), name: recipeName, ingredients: [] });
+    })
       .pipe(
         tap(() => {
           const result = {
@@ -45,11 +47,18 @@ export class RecipeService {
   }
 
   searchRecipes(searchText: string): Observable<Recipe[]> {
-    return this.http.get<Recipe[]>(`${this.recipesUrl}/search`, { params: { name: searchText } });
+    return this.store.read(book => book.recipes.filter(item =>
+      item.name.toLowerCase().includes(searchText.trim().toLowerCase())));
   }
 
   deleteRecipe(recipeId: number): Observable<void> {
-    return this.http.delete<void>(`${this.recipesUrl}/${recipeId}`)
+    return this.store.update(book => {
+      book.recipes = book.recipes.filter(item => item.id !== recipeId);
+      for (const day of book.menu) {
+        if (day.lunch?.id === recipeId) day.lunch = null;
+        if (day.dinner?.id === recipeId) day.dinner = null;
+      }
+    })
       .pipe(
         tap(() => {
           const result = {
@@ -64,7 +73,15 @@ export class RecipeService {
   }
 
   updateRecipe(recipe: RecipeDetails): Observable<void> {
-    return this.http.put<void>(`${this.recipesUrl}/${recipe.id}`, recipe)
+    return this.store.update(book => {
+      const index = book.recipes.findIndex(item => item.id === recipe.id);
+      if (index < 0) throw new Error('Recipe not found');
+      book.recipes[index] = recipe;
+      for (const day of book.menu) {
+        if (day.lunch?.id === recipe.id) day.lunch.name = recipe.name;
+        if (day.dinner?.id === recipe.id) day.dinner.name = recipe.name;
+      }
+    })
       .pipe(
         tap(() => {
           const result = {
