@@ -1,10 +1,11 @@
 import { RouterLinkActive, RouterLinkWithHref, RouterOutlet } from '@angular/router';
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 
 @Component({
   selector: 'app-pandaemonium',
   standalone: true,
   imports: [RouterOutlet, RouterLinkWithHref, RouterLinkActive],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <div class="container mx-auto">
       <div class="grid grid-cols-12 gap-4">

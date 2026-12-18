@@ -1,7 +1,7 @@
 import { NgForOf, NgIf } from '@angular/common';
 import { AddIngredientToolbarComponent } from './add-ingredient-toolbar/add-ingredient-toolbar.component';
 import { SearchIngredientToolbarComponent } from './search-ingredient-toolbar/search-ingredient-toolbar.component';
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { Ingredient } from '../../models/ingredient.model';
 import { IngredientService } from '../../services/ingredient.service';
 
@@ -9,6 +9,7 @@ import { IngredientService } from '../../services/ingredient.service';
   selector: 'app-ingredients',
   standalone: true,
   imports: [NgIf, NgForOf, AddIngredientToolbarComponent, SearchIngredientToolbarComponent],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <section *ngIf="addIngredientModeEnabled; then addIngredientToolbar else searchIngredientToolbar"></section>
 

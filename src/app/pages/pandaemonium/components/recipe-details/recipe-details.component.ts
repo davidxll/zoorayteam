@@ -2,7 +2,7 @@ import { of, switchMap } from 'rxjs';
 import { FormsModule } from '@angular/forms';
 import { IngredientSelectorComponent } from './ingredient-selector/ingredient-selector.component';
 import { WeeklyMenuPickerComponent } from './weekly-menu-picker/weekly-menu-picker.component';
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { RecipeDetails, RecipeIngredient } from '../../models/recipe-details.model';
 import { RecipeService } from '../../services/recipe.service';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -13,6 +13,7 @@ import { MealType, WeeklyMenuItem } from '../../models/weekly-menu.model';
   selector: 'app-recipe-details',
   standalone: true,
   imports: [FormsModule, IngredientSelectorComponent, WeeklyMenuPickerComponent],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     @if (recipe) {
       <div class="flex flex-col">

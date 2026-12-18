@@ -1,5 +1,5 @@
 import { NgClass, NgIf } from '@angular/common';
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { AlertMessage } from '../models/alert-message.model';
 import { AlertService } from '../services/alert.service';
 
@@ -7,6 +7,7 @@ import { AlertService } from '../services/alert.service';
   selector: 'app-alert',
   standalone: true,
   imports: [NgIf, NgClass],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <div role="status" class="flex justify-center w-full text-center max-w-sm mx-auto rounded-md shadow-sm p-3 relative transition-all ease-in-out duration-300 ring-1 ring-white" [ngClass]="{
       'bg-green-700': alertMessage.level === 'success',

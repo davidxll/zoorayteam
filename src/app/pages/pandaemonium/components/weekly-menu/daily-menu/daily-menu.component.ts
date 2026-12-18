@@ -1,8 +1,9 @@
-import { Component, input } from '@angular/core';
+import { Component, input, ChangeDetectionStrategy } from '@angular/core';
 
 @Component({
   selector: 'app-daily-menu',
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <div class="bg-gray-700 rounded-md p-6">
       <h3 class="text-lg font-semibold mb-5 text-center">{{ weekday() }}</h3>

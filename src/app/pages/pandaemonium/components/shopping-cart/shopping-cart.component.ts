@@ -1,5 +1,5 @@
 import { NgForOf } from '@angular/common';
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { ShoppingCartItem } from '../../models/shopping-list.model';
 import { ShoppingCartService } from '../../services/shopping-cart.service';
 
@@ -7,6 +7,7 @@ import { ShoppingCartService } from '../../services/shopping-cart.service';
   selector: 'app-shopping-cart',
   standalone: true,
   imports: [NgForOf],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <div>
       <h1>Needed</h1>

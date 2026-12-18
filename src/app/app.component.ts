@@ -1,13 +1,14 @@
 import { NgClass } from '@angular/common';
 import { RouterOutlet, RouterLinkWithHref, RouterLinkActive } from '@angular/router';
 import { AlertComponent } from './alert/alert.component';
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 
 @Component({
   selector: 'app-root',
   standalone: true,
   imports: [NgClass, RouterOutlet, RouterLinkWithHref, RouterLinkActive, AlertComponent],
   styleUrl: './app.component.scss',
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <div class="app-shell grid min-h-screen max-h-screen min-w-full max-w-full grid-rows-[auto,1fr,auto]">
       <header class="bg-emerald-950 p-2 text-white">
@@ -33,7 +34,7 @@ import { Component } from '@angular/core';
             </nav>
 
             <div class="flex items-center mr-10">
-              <img class="h-9 w-9 mr-3 object-contain" src="./assets/img/hardcore.png" alt="" title="The raw core of Zoorayteam"/>
+              <img width="36" height="36" class="mr-3 shrink-0" src="./assets/icons/paw.svg" alt=""/>
               <a class="text-xl font-semibold" routerLink="/">Zoorayteam</a>
             </div>
 

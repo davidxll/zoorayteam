@@ -1,6 +1,6 @@
 import { NgForOf } from '@angular/common';
 import { DailyMenuComponent } from './daily-menu/daily-menu.component';
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { WeeklyMenuItem } from '../../models/weekly-menu.model';
 import { WeeklyMenuService } from '../../services/weekly-menu.service';
 
@@ -8,6 +8,7 @@ import { WeeklyMenuService } from '../../services/weekly-menu.service';
   selector: 'app-weekly-menu',
   standalone: true,
   imports: [NgForOf, DailyMenuComponent],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <div class="toolbar mb-4">
       <span></span>

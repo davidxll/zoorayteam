@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { RouterLinkWithHref } from '@angular/router';
 import { BookLinkComponent } from '../book-link.component';
 
@@ -6,6 +6,7 @@ import { BookLinkComponent } from '../book-link.component';
   selector: 'app-home',
   standalone: true,
   imports: [RouterLinkWithHref, BookLinkComponent],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <main class="mx-auto flex min-h-[75vh] max-w-5xl flex-col-reverse items-center justify-center gap-8 px-5 py-10 text-center md:flex-row md:justify-between md:text-left">
       <div class="rounded-xl bg-white/80 p-4">
@@ -26,7 +27,7 @@ import { BookLinkComponent } from '../book-link.component';
           </a>
         </nav>
       </div>
-      <img src="assets/img/logo_mix.png" alt="" class="w-40 -rotate-6 drop-shadow-2xl md:w-1/3 md:min-w-0">
+      <img src="assets/img/logo_mix.png" width="512" height="512" alt="" class="h-auto w-40 -rotate-6 drop-shadow-lg md:w-1/3 md:min-w-0">
     </main>
     <div class="container mx-auto grid grid-cols-12 pt-4 pb-6 px-4">
       <app-book-link></app-book-link>

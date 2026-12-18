@@ -1,4 +1,4 @@
-import { Component, ElementRef, OnDestroy, ViewChild } from '@angular/core';
+import { Component, ElementRef, OnDestroy, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { makePage, nextKey } from './sand';
 
@@ -7,6 +7,7 @@ import { makePage, nextKey } from './sand';
   standalone: true,
   imports: [RouterLink],
   styleUrl: './paper-sand.scss',
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <main>
       <a routerLink="/fox-hound" aria-label="Back to Fox Hound" title="Back to Fox Hound"

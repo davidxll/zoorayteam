@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { RouterLinkWithHref } from '@angular/router';
 
 @Component({
@@ -22,6 +22,7 @@ import { RouterLinkWithHref } from '@angular/router';
     .book-link:hover { filter: brightness(1.08); }
     .book-link:focus-visible { outline: 2px solid #ffe4a6; outline-offset: 4px; }
   `],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <a routerLink="/paper-sand" class="papyrus book-link inline-flex items-center gap-3 transition motion-safe:hover:-translate-y-0.5">
       <span aria-hidden="true">❖</span>

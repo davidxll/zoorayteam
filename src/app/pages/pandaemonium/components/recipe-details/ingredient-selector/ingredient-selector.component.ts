@@ -1,6 +1,6 @@
 import { NgForOf } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { Component, input, OnChanges, output } from '@angular/core';
+import { Component, input, OnChanges, output, ChangeDetectionStrategy } from '@angular/core';
 import { Ingredient } from '../../../models/ingredient.model';
 import { RecipeIngredient } from '../../../models/recipe-details.model';
 import { IngredientService } from '../../../services/ingredient.service';
@@ -9,6 +9,7 @@ import { IngredientService } from '../../../services/ingredient.service';
   selector: 'app-ingredient-selector',
   standalone: true,
   imports: [NgForOf, FormsModule],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <div class="mt-4 grid grid-cols-12 gap-5">
       <section class="bg-gray-800 rounded-md p-3 border-2 border-gray-700 lg:col-span-6 col-span-12">

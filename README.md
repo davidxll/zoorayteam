@@ -1,13 +1,13 @@
 # Home Automation
 
-This Angular 20 frontend has two main sections.
+This Angular 22 frontend has two main sections.
 
 - [Pandaemonium](http://localhost:4200/pandaemonium) opens the recipe list and includes a recipe editor, ingredients, a weekly menu, and a shopping cart.
 - [Fox Hound](http://localhost:4200/fox-hound) opens the books view and includes pages for patrons and libraries.
 
 ## Run locally
 
-Use Node.js 22.12+ in the 22.x series to match CI. Run these commands from the repository root.
+Use Node.js 22.22.3 or newer in the 22.x series to match CI. Run these commands from the repository root.
 
 ```sh
 npm ci

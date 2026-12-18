@@ -20,13 +20,12 @@
 .grid:has(app-home) { background: #084936; }
 .grid > div:has(app-home) {
   color: #073f32;
-  background: url('../assets/img/green-hills.svg') center bottom / 100% 100% no-repeat,
+  background: url('../assets/img/green-hills.svg') center bottom / max(100%, 620px) auto no-repeat,
               radial-gradient(circle at 76% 38%, #fffed1 0 12%, transparent 33%),
               linear-gradient(145deg, #aff0c7, #eeffc7 55%, #87d9ad);
 }
 @media (max-width: 767px) {
   .grid > div:has(app-home) {
-    background-size: 850px 380px, cover, cover;
     background-attachment: local;
   }
 }

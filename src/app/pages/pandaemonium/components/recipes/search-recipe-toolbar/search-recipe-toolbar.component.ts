@@ -1,10 +1,11 @@
 import { FormsModule } from '@angular/forms';
-import { Component, output } from '@angular/core';
+import { Component, output, ChangeDetectionStrategy } from '@angular/core';
 
 @Component({
   selector: 'app-search-recipe-toolbar',
   standalone: true,
   imports: [FormsModule],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <div class="toolbar mb-4">
       <div class="toolbar-input">

@@ -1,11 +1,12 @@
 import { NgForOf, NgIf } from '@angular/common';
-import { Component, input, output } from '@angular/core';
+import { Component, input, output, ChangeDetectionStrategy } from '@angular/core';
 import { WeeklyMenuItem } from '../../../models/weekly-menu.model';
 
 @Component({
   selector: 'app-weekly-menu-picker',
   standalone: true,
   imports: [NgIf, NgForOf],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <div class="sr-only sm:not-sr-only">
       <section class="border-2 rounded-md border-gray-700 overflow-hidden">

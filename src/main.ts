@@ -1,5 +1,5 @@
-import { HttpClientModule } from '@angular/common/http';
-import { enableProdMode, importProvidersFrom } from '@angular/core';
+import { provideHttpClient, withXhr } from '@angular/common/http';
+import { enableProdMode, provideZoneChangeDetection } from '@angular/core';
 import { bootstrapApplication } from '@angular/platform-browser';
 import { provideRouter, withHashLocation } from '@angular/router';
 import { AppComponent } from './app/app.component';
@@ -15,7 +15,8 @@ if (production) {
 
 bootstrapApplication(AppComponent, {
   providers: [
-    importProvidersFrom(HttpClientModule),
+    provideZoneChangeDetection(),
+    provideHttpClient(withXhr()),
     pages ? provideRouter(routes, withHashLocation()) : provideRouter(routes)
   ]
 }).catch(err => console.error(err));
