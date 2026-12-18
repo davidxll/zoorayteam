@@ -1,0 +1,64 @@
+.toolbar {
+  @apply
+    flex
+    justify-between
+  ;
+}
+
+.toolbar-input {
+  @apply
+    flex
+    w-full
+    mr-1
+    items-center
+    rounded-md
+    max-w-xl
+  ;
+
+  input {
+    @apply
+      border-0
+      rounded-md
+      sm:rounded-l-none
+      flex-grow
+      text-gray-900
+      font-medium
+      focus:shadow-none
+      focus:ring-0
+    ;
+
+    &::placeholder {
+      @apply
+        text-gray-400
+        font-normal
+      ;
+    }
+  }
+}
+
+.toolbar-icon {
+  @apply
+    py-2
+    px-4
+    rounded-l-md
+    hidden
+    sm:block
+  ;
+
+  svg {
+    @apply
+      w-6
+      h-6
+    ;
+  }
+}
+
+.toolbar-icon-green {
+  @extend .toolbar-icon;
+  @apply bg-green-600;
+}
+
+.toolbar-icon-blue {
+  @extend .toolbar-icon;
+  @apply bg-blue-600;
+}

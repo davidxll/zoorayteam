@@ -1,0 +1,86 @@
+[
+  {
+    "id": 201,
+    "title": "The Hobbit",
+    "author": "J.R.R. Tolkien",
+    "libraryId": 1,
+    "borrowerId": 101
+  },
+  {
+    "id": 202,
+    "title": "Persuasion",
+    "author": "Jane Austen",
+    "libraryId": 1,
+    "borrowerId": null
+  },
+  {
+    "id": 203,
+    "title": "Beloved",
+    "author": "Toni Morrison",
+    "libraryId": 1,
+    "borrowerId": 102
+  },
+  {
+    "id": 204,
+    "title": "Dune",
+    "author": "Frank Herbert",
+    "libraryId": 1,
+    "borrowerId": null
+  },
+  {
+    "id": 205,
+    "title": "The Left Hand of Darkness",
+    "author": "Ursula K. Le Guin",
+    "libraryId": 2,
+    "borrowerId": 103
+  },
+  {
+    "id": 206,
+    "title": "The Hobbit",
+    "author": "J.R.R. Tolkien",
+    "libraryId": 2,
+    "borrowerId": 101
+  },
+  {
+    "id": 207,
+    "title": "Jane Eyre",
+    "author": "Charlotte Brontë",
+    "libraryId": 2,
+    "borrowerId": null
+  },
+  {
+    "id": 208,
+    "title": "Kindred",
+    "author": "Octavia E. Butler",
+    "libraryId": 2,
+    "borrowerId": null
+  },
+  {
+    "id": 209,
+    "title": "The Odyssey",
+    "author": "Homer",
+    "libraryId": 3,
+    "borrowerId": null
+  },
+  {
+    "id": 210,
+    "title": "The Secret Garden",
+    "author": "Frances Hodgson Burnett",
+    "libraryId": 3,
+    "borrowerId": 104
+  },
+  {
+    "id": 211,
+    "title": "Dune",
+    "author": "Frank Herbert",
+    "libraryId": 3,
+    "borrowerId": 105
+  },
+  {
+    "id": 212,
+    "title": "The Time Machine",
+    "author": "H.G. Wells",
+    "libraryId": 3,
+    "borrowerId": null
+  }
+]
