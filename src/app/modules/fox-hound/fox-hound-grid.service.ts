@@ -1,7 +1,10 @@
 import { ComponentRef, Injectable, OnDestroy, ViewContainerRef } from '@angular/core';
-import { ColDef, createGrid, GridApi, ICellRendererParams } from 'ag-grid-community';
+import { AllCommunityModule, ColDef, createGrid, GridApi, ICellRendererParams, ModuleRegistry } from 'ag-grid-community';
+import { foxHoundGridTheme } from 'src/styles/themes/fox-hound-grid.theme';
 import { AlignmentPickerComponent } from './alignment-picker.component';
 import { CatalogRow, Row, Section } from './fox-hound-state.service';
+
+ModuleRegistry.registerModules([AllCommunityModule]);
 
 @Injectable()
 export class FoxHoundGridService implements OnDestroy {
@@ -11,6 +14,7 @@ export class FoxHoundGridService implements OnDestroy {
 
   mount(host: HTMLElement, section: Section, rows: Row[], search: string): void {
     this.grid = createGrid<Row>(host, {
+      theme: foxHoundGridTheme,
       rowData: rows,
       quickFilterText: search,
       getRowId: ({ data }) => String(data.id),
@@ -51,9 +55,10 @@ export class FoxHoundGridService implements OnDestroy {
         { field: 'title', flex: 2, minWidth: 260, sort: 'asc' },
         { field: 'author', minWidth: 180 },
         { field: 'library', minWidth: 185 },
-        { field: 'status', cellStyle: ({ value }) => ({
-          color: value === 'Available' ? '#86efac' : '#fcd34d'
-        }) },
+        { field: 'status', cellClassRules: {
+          'book-available': ({ value }) => value === 'Available',
+          'book-borrowed': ({ value }) => value === 'Borrowed'
+        } },
         { field: 'borrower' },
         { field: 'id', headerName: 'Book ID', minWidth: 110, maxWidth: 115 },
         {

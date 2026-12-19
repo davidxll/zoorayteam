@@ -7,7 +7,7 @@ This Angular 22 frontend has two main sections.
 
 ## Run locally
 
-Use the Node.js 24 LTS version pinned in `.nvmrc` with npm 11 to match CI. Run these commands from the repository root.
+Use the Node.js 26 LTS version pinned in `.nvmrc` with npm 11 to match CI. Run these commands from the repository root.
 
 ```sh
 npm ci

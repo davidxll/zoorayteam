@@ -8,7 +8,11 @@ import { ThemeService, ThemeToggleComponent } from './shared/theme-toggle.compon
   selector: 'app-root',
   standalone: true,
   imports: [NgClass, RouterOutlet, RouterLinkWithHref, RouterLinkActive, AlertComponent, ThemeToggleComponent],
-  host: { '[class.dark]': 'theme.dark()' },
+  host: {
+    class: 'ag-theme-mode',
+    '[class.dark]': 'theme.dark()',
+    '[attr.data-ag-theme-mode]': "theme.dark() ? 'dark' : 'light'"
+  },
   styleUrl: './app.component.scss',
   changeDetection: ChangeDetectionStrategy.Eager,
   template: `

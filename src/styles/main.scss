@@ -3,8 +3,7 @@
 @use 'tailwindcss/utilities.css';
 @use 'button';
 @use 'toolbar';
-@use 'papyrus';
-@use 'route-themes';
+@use 'themes';
 
 body:before {
   @apply bg-gray-800;

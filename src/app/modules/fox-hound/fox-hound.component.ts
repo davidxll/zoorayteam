@@ -31,7 +31,7 @@ import { FoxHoundStateService, Section, sections } from './fox-hound-state.servi
       </div>
       <ng-container *ngIf="view$ | async as view; else loading">
         <p *ngIf="view.failed" role="alert">Couldn’t load the catalog. Refresh the page to try again.</p>
-        <div appFoxHoundGrid class="ag-theme-quartz-dark h-[68vh]" *ngIf="!view.failed" [section]="title" [rows]="view.rows" [search]="query"></div>
+        <div appFoxHoundGrid class="h-[68vh]" *ngIf="!view.failed" [section]="title" [rows]="view.rows" [search]="query"></div>
       </ng-container>
       <ng-template #loading><p role="status">Loading catalog…</p></ng-template>
       </main>

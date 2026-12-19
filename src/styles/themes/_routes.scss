@@ -1,6 +1,6 @@
 
 .app-shell:has(app-pandaemonium) {
-  --spots: url('../../assets/img/dalmatian.svg');
+  --spots: url('../../../assets/img/dalmatian.svg');
   background: #18181b;
 
   > header {
@@ -18,8 +18,13 @@
 }
 
 .app-shell:has(app-fox-hound) {
-  --camo: url('../../assets/img/field-camo.svg');
+  --book-available: #166534;
+  --book-borrowed: #92400e;
+  --camo: url('../../../assets/img/field-camo.svg');
   background: #304636;
+
+  .book-available { color: var(--book-available); }
+  .book-borrowed { color: var(--book-borrowed); }
 
   > header {
     background: linear-gradient(105deg, #243e30 18%, #000a 43% 50%, #243e30 66%),
@@ -43,6 +48,8 @@
 }
 
 .dark .app-shell:has(app-fox-hound) > div {
+  --book-available: #86efac;
+  --book-borrowed: #fcd34d;
   background: linear-gradient(120deg, #10251fee, #081711dd), var(--camo);
   color: #ecfdf5;
 }
