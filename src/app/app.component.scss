@@ -20,10 +20,19 @@
 .app-shell:has(app-home) { background: #084936; }
 .app-shell > div:has(app-home) {
   color: #073f32;
-  background: url('../../assets/img/green-hills.svg') center bottom / max(100%, 620px) auto no-repeat,
+  background: var(--sky-overlay, linear-gradient(transparent, transparent)),
+              url('../../assets/img/green-hills.svg') center bottom / max(100%, 620px) auto no-repeat,
               radial-gradient(circle at 76% 38%, #fffed1 0 12%, transparent 33%),
               linear-gradient(145deg, #aff0c7, #eeffc7 55%, #87d9ad);
 }
+:host(.dark) {
+  color-scheme: dark;
+
+  .app-shell > div:has(app-home) {
+    --sky-overlay: linear-gradient(145deg, #021a2bed, #042636ac 58%, #03251ed6);
+  }
+}
+
 @media (max-width: 767px) {
   .app-shell > div:has(app-home) {
     background-attachment: local;

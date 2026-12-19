@@ -24,6 +24,8 @@
       min-w-0
       flex-grow
       text-gray-900
+      dark:bg-gray-700
+      dark:text-white
       font-medium
       focus:shadow-none
       focus:ring-0
@@ -32,6 +34,7 @@
     &::placeholder {
       @apply
         text-gray-600
+        dark:text-gray-300
         font-normal
       ;
     }

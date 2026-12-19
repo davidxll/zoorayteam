@@ -1,16 +1,18 @@
 import { Component, ElementRef, inject, OnDestroy, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { ThemeToggleComponent } from '../../shared/theme-toggle.component';
 import { SandKeyService } from './sand-key.service';
 import { makePage } from './sand.util';
 
 @Component({
   selector: 'app-paper-sand',
   standalone: true,
-  imports: [RouterLink],
+  imports: [RouterLink, ThemeToggleComponent],
   styleUrl: './paper-sand.scss',
   changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <main>
+      <app-theme-toggle class="fixed top-0 right-0 z-10 rounded-bl bg-stone-900 p-1 text-amber-200" />
       <a routerLink="/fox-hound" aria-label="Back to Fox Hound" title="Back to Fox Hound"
          class="fixed top-0 left-0 z-10 flex h-12 w-11 flex-col items-center justify-center text-sm rounded-br bg-stone-900 text-amber-200 hover:text-amber-50">
         <span class="text-2xl leading-5" aria-hidden="true">←</span>

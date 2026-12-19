@@ -15,7 +15,7 @@ import { Component, input, ChangeDetectionStrategy } from '@angular/core';
             </svg>
           </label>
           <input
-            class="border-0 rounded-r flex-grow text-gray-700 hover:cursor-pointer active:bg-gray-200"
+            class="border-0 rounded-r flex-grow text-gray-700 hover:cursor-pointer active:bg-gray-200 dark:bg-gray-800 dark:text-white dark:active:bg-gray-700 dark:placeholder:text-gray-300"
             type="text"
             id="lunch-{{weekday()}}" aria-label="{{weekday()}} lunch" name="lunch"
             readonly
@@ -30,7 +30,7 @@ import { Component, input, ChangeDetectionStrategy } from '@angular/core';
             </svg>
           </label>
           <input
-            class="border-0 rounded-r flex-grow text-gray-700 hover:cursor-pointer active:bg-gray-200"
+            class="border-0 rounded-r flex-grow text-gray-700 hover:cursor-pointer active:bg-gray-200 dark:bg-gray-800 dark:text-white dark:active:bg-gray-700 dark:placeholder:text-gray-300"
             type="text"
             id="dinner-{{weekday()}}" aria-label="{{weekday()}} dinner" name="dinner"
             [value]="dinner() ?? ''"

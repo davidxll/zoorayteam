@@ -15,10 +15,10 @@ import { FoxHoundStateService, Section, sections } from './fox-hound-state.servi
       <nav aria-label="Fox Hound" class="col-span-12 lg:col-span-2">
         <ul class="flex flex-wrap lg:flex-col gap-1">
           <li *ngFor="let item of sections" class="flex-grow">
-            <a [routerLink]="['/fox-hound', item | lowercase]" routerLinkActive="bg-green-950 text-white font-semibold"
+            <a [routerLink]="['/fox-hound', item | lowercase]" routerLinkActive="bg-green-950 text-white dark:bg-orange-200 dark:text-green-950 font-semibold"
                #link="routerLinkActive" [attr.aria-current]="link.isActive ? 'page' : null"
                [class.hover:bg-orange-200]="!link.isActive"
-               class="block rounded-md py-3 px-2 lg:px-3 text-center lg:text-left transition">{{ item }}</a>
+               class="block dark:hover:text-green-950 rounded-md py-3 px-2 lg:px-3 text-center lg:text-left transition">{{ item }}</a>
           </li>
         </ul>
       </nav>
@@ -26,7 +26,7 @@ import { FoxHoundStateService, Section, sections } from './fox-hound-state.servi
       <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
         <h1 class="mb-0">{{ title }}</h1>
         <input type="search" [attr.aria-label]="'Search ' + title" placeholder="Search {{ title | lowercase }}"
-          class="rounded-md px-3 py-2 text-gray-900 w-full sm:w-72"
+          class="rounded-md px-3 py-2 text-gray-900 dark:text-white dark:bg-gray-800 dark:placeholder:text-gray-300 w-full sm:w-72"
           #search (input)="query = search.value">
       </div>
       <ng-container *ngIf="view$ | async as view; else loading">

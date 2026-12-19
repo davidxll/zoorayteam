@@ -41,3 +41,18 @@
     background-image: linear-gradient(#000a, #000a), var(--spots, var(--camo));
   }
 }
+
+.dark .app-shell:has(app-fox-hound) > div {
+  background: linear-gradient(120deg, #10251fee, #081711dd), var(--camo);
+  color: #ecfdf5;
+}
+
+.dark .app-shell:has(app-pandaemonium) {
+  > header { border-color: #52525b; }
+  > div {
+    background: linear-gradient(#121216f5, #09090bf5), var(--spots), white;
+  }
+  a[aria-current="page"] {
+    background: #d4d4d8;
+  }
+}

@@ -1,12 +1,14 @@
 import { NgClass } from '@angular/common';
 import { RouterOutlet, RouterLinkWithHref, RouterLinkActive } from '@angular/router';
 import { AlertComponent } from './shared/alerts/alert.component';
-import { Component, ChangeDetectionStrategy } from '@angular/core';
+import { Component, ChangeDetectionStrategy, inject } from '@angular/core';
+import { ThemeService, ThemeToggleComponent } from './shared/theme-toggle.component';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [NgClass, RouterOutlet, RouterLinkWithHref, RouterLinkActive, AlertComponent],
+  imports: [NgClass, RouterOutlet, RouterLinkWithHref, RouterLinkActive, AlertComponent, ThemeToggleComponent],
+  host: { '[class.dark]': 'theme.dark()' },
   styleUrl: './app.component.scss',
   changeDetection: ChangeDetectionStrategy.Eager,
   template: `
@@ -33,12 +35,10 @@ import { Component, ChangeDetectionStrategy } from '@angular/core';
               </ul>
             </nav>
 
-            <div class="flex items-center mr-10">
+            <div class="flex items-center sm:mr-auto">
               <img width="36" height="36" class="mr-3 shrink-0" src="./assets/icons/paw.svg" alt=""/>
               <a class="text-xl font-semibold" routerLink="/">Zoorayteam</a>
             </div>
-
-            <div class="block sm:hidden"></div>
 
             <nav aria-label="Primary" class="hidden sm:block">
               <ul class="flex items-center space-x-3">
@@ -46,6 +46,7 @@ import { Component, ChangeDetectionStrategy } from '@angular/core';
                 <li><a class="app-nav-bamboo" routerLink="/pandaemonium" routerLinkActive="app-nav-active" ariaCurrentWhenActive="page">Pandaemonium</a></li>
               </ul>
             </nav>
+            <app-theme-toggle class="sm:ml-3" />
           </div>
         </div>
       </header>
@@ -65,6 +66,7 @@ import { Component, ChangeDetectionStrategy } from '@angular/core';
   `
 })
 export class AppComponent {
+  readonly theme = inject(ThemeService);
   showMobileNav: boolean = false;
 
   openMobileNav(): void {
