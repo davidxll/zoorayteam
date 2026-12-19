@@ -20,7 +20,7 @@ export class WeeklyMenuService {
   updateWeeklyMenu(weeklyMenu: WeeklyMenuItem[]): Observable<void> {
     return this.store
       .update((book) => {
-        book.menu = weeklyMenu;
+        book.menu = structuredClone(weeklyMenu);
       })
       .pipe(
         tap(() =>

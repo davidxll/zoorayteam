@@ -50,6 +50,9 @@ import { RecipeIngredient } from '../../recipe-details.model';
             />
           </div>
         </div>
+        @if (!searchResult.length) {
+          <p>No more matching ingredients.</p>
+        }
         <ul>
           <li
             *ngFor="let result of searchResult"
@@ -177,9 +180,7 @@ export class IngredientSelectorComponent implements OnChanges {
 
   protected deleteIngredientFromList(recipeIngredient: RecipeIngredient): void {
     this.ingredientListChange.emit(
-      this.ingredientList().filter(
-        (r) => recipeIngredient.ingredient.id !== r.ingredient.id,
-      ),
+      this.ingredientList().filter((r) => recipeIngredient !== r),
     );
   }
 }

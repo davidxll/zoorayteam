@@ -35,7 +35,7 @@ export class RecipeService {
       .update((book) => {
         book.recipes.push({
           id: nextId(book.recipes),
-          name: recipeName,
+          name: recipeName.trim(),
           ingredients: [],
         });
       })
@@ -75,9 +75,27 @@ export class RecipeService {
         if (index < 0) {
           throw new Error('Recipe not found');
         }
-        book.recipes[index] = recipe;
+
+        const draft = structuredClone(recipe);
+        draft.name = draft.name.trim();
+        if (!draft.name) {
+          throw new Error('Enter a recipe name.');
+        }
+        for (const line of draft.ingredients) {
+          line.unitOfMeasure = line.unitOfMeasure.trim();
+          if (
+            !line.unitOfMeasure ||
+            !Number.isFinite(line.amount) ||
+            line.amount <= 0
+          ) {
+            throw new Error(
+              'Each ingredient needs a unit and a positive amount.',
+            );
+          }
+        }
+        book.recipes[index] = draft;
         if (menu) {
-          book.menu = menu;
+          book.menu = structuredClone(menu);
         }
       })
       .pipe(

@@ -72,6 +72,7 @@ import { WeeklyMenuPickerComponent } from './weekly-menu-picker/weekly-menu-pick
           <section>
             <app-weekly-menu-picker
               [weeklyMenu]="weeklyMenu"
+              [recipeId]="recipe.id"
               (addToLunch)="addToWeeklyMenu($event, 0)"
               (addToDinner)="addToWeeklyMenu($event, 1)"
             ></app-weekly-menu-picker>
@@ -88,7 +89,7 @@ import { WeeklyMenuPickerComponent } from './weekly-menu-picker/weekly-menu-pick
       </div>
     } @else {
       <p role="status">
-        {{ loadFailed ? 'Could not load recipe.' : 'Loading recipe…' }}
+        {{ loadFailed ? 'Recipe not found.' : 'Loading recipe…' }}
       </p>
       <button class="btn-cancel" (click)="onCancelClicked()">
         Back to recipes
@@ -130,7 +131,10 @@ export class RecipeDetailsComponent implements OnInit {
   }
 
   protected onDeleteClicked(): void {
-    if (!this.recipe) {
+    if (
+      !this.recipe ||
+      !confirm('Delete this recipe and remove it from the weekly menu?')
+    ) {
       return;
     }
     this.recipeService
@@ -149,10 +153,10 @@ export class RecipeDetailsComponent implements OnInit {
     this.menuChanged = true;
     switch (mealType) {
       case MealType.Lunch:
-        item.lunch = this.recipe;
+        item.lunch = item.lunch ? null : this.recipe;
         break;
       case MealType.Dinner:
-        item.dinner = this.recipe;
+        item.dinner = item.dinner ? null : this.recipe;
         break;
     }
   }

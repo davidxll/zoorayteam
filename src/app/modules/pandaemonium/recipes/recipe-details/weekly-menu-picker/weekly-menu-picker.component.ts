@@ -14,7 +14,7 @@ import { WeeklyMenuItem } from '../../../weekly-menu/weekly-menu.model';
   imports: [NgIf, NgForOf],
   changeDetection: ChangeDetectionStrategy.Eager,
   template: `
-    <div class="sr-only sm:not-sr-only">
+    <div class="hidden sm:block">
       <section class="border-2 rounded-md border-gray-700 overflow-hidden">
         <header
           class="grid text-center grid-cols-8 font-semibold bg-green-700 rounded-t-md"
@@ -36,16 +36,18 @@ import { WeeklyMenuItem } from '../../../weekly-menu/weekly-menu.model';
           >
             <span
               class="py-3 flex items-center justify-center"
-              *ngIf="item.lunch"
+              *ngIf="item.lunch && item.lunch.id !== recipeId()"
               >{{ item.lunch.name }}</span
             >
             <button
-              aria-label="Add to {{ item.day }} Lunch"
+              aria-label="{{ item.lunch ? 'Remove from' : 'Add to' }} {{
+                item.day
+              }} Lunch"
               (click)="addToLunch.emit(item)"
               class="btn-green-outline"
-              *ngIf="!item.lunch"
+              *ngIf="!item.lunch || item.lunch.id === recipeId()"
             >
-              Add
+              {{ item.lunch ? 'Remove' : 'Add' }}
             </button>
           </span>
         </section>
@@ -59,16 +61,18 @@ import { WeeklyMenuItem } from '../../../weekly-menu/weekly-menu.model';
           >
             <span
               class="py-3 flex items-center justify-center"
-              *ngIf="item.dinner"
+              *ngIf="item.dinner && item.dinner.id !== recipeId()"
               >{{ item.dinner.name }}</span
             >
             <button
-              aria-label="Add to {{ item.day }} Dinner"
+              aria-label="{{ item.dinner ? 'Remove from' : 'Add to' }} {{
+                item.day
+              }} Dinner"
               (click)="addToDinner.emit(item)"
               class="btn-green-outline"
-              *ngIf="!item.dinner"
+              *ngIf="!item.dinner || item.dinner.id === recipeId()"
             >
-              Add
+              {{ item.dinner ? 'Remove' : 'Add' }}
             </button>
           </span>
         </section>
@@ -94,31 +98,35 @@ import { WeeklyMenuItem } from '../../../weekly-menu/weekly-menu.model';
           <span class="py-3 flex items-center justify-center bg-gray-800">
             <span
               class="py-3 flex items-center justify-center"
-              *ngIf="item.lunch"
+              *ngIf="item.lunch && item.lunch.id !== recipeId()"
               >{{ item.lunch.name }}</span
             >
             <button
-              aria-label="Add to {{ item.day }} Lunch"
+              aria-label="{{ item.lunch ? 'Remove from' : 'Add to' }} {{
+                item.day
+              }} Lunch"
               (click)="addToLunch.emit(item)"
               class="btn-green-outline"
-              *ngIf="!item.lunch"
+              *ngIf="!item.lunch || item.lunch.id === recipeId()"
             >
-              Add
+              {{ item.lunch ? 'Remove' : 'Add' }}
             </button>
           </span>
           <span class="py-3 flex items-center justify-center bg-gray-800">
             <span
               class="py-3 flex items-center justify-center"
-              *ngIf="item.dinner"
+              *ngIf="item.dinner && item.dinner.id !== recipeId()"
               >{{ item.dinner.name }}</span
             >
             <button
-              aria-label="Add to {{ item.day }} Dinner"
+              aria-label="{{ item.dinner ? 'Remove from' : 'Add to' }} {{
+                item.day
+              }} Dinner"
               (click)="addToDinner.emit(item)"
               class="btn-green-outline"
-              *ngIf="!item.dinner"
+              *ngIf="!item.dinner || item.dinner.id === recipeId()"
             >
-              Add
+              {{ item.dinner ? 'Remove' : 'Add' }}
             </button>
           </span>
         </section>
@@ -127,6 +135,7 @@ import { WeeklyMenuItem } from '../../../weekly-menu/weekly-menu.model';
   `,
 })
 export class WeeklyMenuPickerComponent {
+  readonly recipeId = input.required<number>();
   readonly weeklyMenu = input.required<WeeklyMenuItem[]>();
   readonly addToLunch = output<WeeklyMenuItem>();
   readonly addToDinner = output<WeeklyMenuItem>();

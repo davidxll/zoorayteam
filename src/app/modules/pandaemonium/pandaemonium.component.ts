@@ -1,10 +1,11 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import {
   RouterLinkActive,
   RouterLinkWithHref,
   RouterOutlet,
 } from '@angular/router';
 
+import { RecipeBookService } from './recipe-book.service';
 @Component({
   selector: 'app-pandaemonium',
   standalone: true,
@@ -125,10 +126,37 @@ import {
         </nav>
 
         <main class="col-span-12 lg:col-span-10">
-          <router-outlet></router-outlet>
+          @if (store.failure()) {
+            <section role="alert" class="space-y-3">
+              <p>{{ store.failure() }}</p>
+              <button class="btn-blue" (click)="store.load()">Retry</button>
+              @if (store.raw() !== null) {
+                <button class="btn-cancel" (click)="store.download()">
+                  Download JSON
+                </button>
+                <button class="btn-red" (click)="store.reset()">
+                  Reset book
+                </button>
+              }
+            </section>
+          } @else if (store.loading()) {
+            <p role="status">Loading recipe book?</p>
+          } @else {
+            @if (store.editError()) {
+              <p role="alert" class="mb-3 text-red-200">
+                {{ store.editError() }}
+              </p>
+            }
+            <router-outlet (activate)="store.editError.set('')"></router-outlet>
+          }
         </main>
       </div>
     </div>
   `,
 })
-export class PandaemoniumComponent {}
+export class PandaemoniumComponent {
+  protected readonly store = inject(RecipeBookService);
+  constructor() {
+    this.store.load();
+  }
+}

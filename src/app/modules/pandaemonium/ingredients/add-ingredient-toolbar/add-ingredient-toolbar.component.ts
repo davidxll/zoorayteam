@@ -59,10 +59,9 @@ export class AddIngredientToolbarComponent {
 
   protected onAddClicked() {
     this.add.emit(this.ingredientName);
-    this.ingredientName = '';
   }
 
   protected isIngredientNameValid() {
-    return this.ingredientName && this.ingredientName.trim().length !== 0;
+    return this.ingredientName.trim().length !== 0;
   }
 }

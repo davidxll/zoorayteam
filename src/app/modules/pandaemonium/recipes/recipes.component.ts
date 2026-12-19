@@ -7,6 +7,7 @@ import {
 } from '@angular/core';
 import { RouterLinkWithHref } from '@angular/router';
 
+import { RecipeBookService } from '../recipe-book.service';
 import { AddRecipeToolbarComponent } from './add-recipe-toolbar/add-recipe-toolbar.component';
 import { Recipe } from './recipe.model';
 import { RecipeService } from './recipe.service';
@@ -32,6 +33,9 @@ import { SearchRecipeToolbarComponent } from './search-recipe-toolbar/search-rec
       "
     ></section>
 
+    @if (!recipes.length) {
+      <p role="status">No recipes found.</p>
+    }
     <ul
       class="grid grid-cols-1 flex-grow overflow-y-scroll md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 pb-4 scroll-thin max-h-[calc(100vh-190px)] md:max-h-[calc(100vh-262px)] lg:max-h-[calc(100vh-194px)]"
     >
@@ -61,6 +65,7 @@ import { SearchRecipeToolbarComponent } from './search-recipe-toolbar/search-rec
   `,
 })
 export class RecipesComponent implements OnInit {
+  protected readonly store = inject(RecipeBookService);
   private readonly recipeService = inject(RecipeService);
 
   protected recipes: Recipe[] = [];
@@ -82,6 +87,7 @@ export class RecipesComponent implements OnInit {
 
   protected disableAddRecipeMode(): void {
     this.addRecipeModeEnabled = false;
+    this.store.editError.set('');
     this.getRecipes();
   }
 

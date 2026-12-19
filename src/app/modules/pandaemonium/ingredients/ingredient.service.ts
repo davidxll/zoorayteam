@@ -18,9 +18,29 @@ export class IngredientService {
     return this.store.read((book) => book.ingredients);
   }
 
-  addIngredient(ingredientName: string): Observable<void> {
+  saveIngredient(input: string, id?: number): Observable<void> {
+    const ingredientName = input.trim();
     return this.store
       .update((book) => {
+        if (
+          !ingredientName ||
+          book.ingredients.some(
+            (item) =>
+              item.id !== id &&
+              item.name.trim().toLowerCase() === ingredientName.toLowerCase(),
+          )
+        ) {
+          throw new Error('Enter a unique ingredient name.');
+        }
+        if (id !== undefined) {
+          const item = book.ingredients.find((i) => i.id === id);
+          if (!item) {
+            throw new Error('Ingredient not found.');
+          }
+          item.name = ingredientName;
+          return;
+        }
+
         book.ingredients.push({
           id: nextId(book.ingredients),
           name: ingredientName,
@@ -29,7 +49,7 @@ export class IngredientService {
       .pipe(
         tap(() =>
           this.alertService.success(
-            `Added '${ingredientName}' Ingredient`,
+            `Saved '${ingredientName}' Ingredient`,
             'document-add',
           ),
         ),
@@ -44,9 +64,27 @@ export class IngredientService {
     );
   }
 
+  deletionWarning(id: number): Observable<string> {
+    return this.store.read((book) => {
+      const recipes = book.recipes
+        .filter((r) => r.ingredients.some((line) => line.ingredient.id === id))
+        .map((r) => r.name);
+      const stock = book.inventory
+        ?.filter((row) => row.ingredientId === id)
+        .map((row) => row.amount + ' ' + row.unitOfMeasure);
+      return [
+        'Delete ' + book.ingredients.find((item) => item.id === id)?.name + '?',
+        'Remove from recipes: ' + (recipes.join(', ') || 'none'),
+        'Remove stock: ' + (stock?.join(', ') || 'none'),
+      ].join('\n');
+    });
+  }
   deleteIngredient(ingredientId: number): Observable<void> {
     return this.store
       .update((book) => {
+        book.inventory = book.inventory?.filter(
+          (row) => row.ingredientId !== ingredientId,
+        );
         book.ingredients = book.ingredients.filter(
           (item) => item.id !== ingredientId,
         );

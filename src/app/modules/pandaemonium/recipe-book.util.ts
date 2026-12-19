@@ -2,7 +2,28 @@ import { Ingredient } from './ingredients/ingredient.model';
 import { RecipeDetails } from './recipes/recipe-details.model';
 import { WeeklyMenuItem } from './weekly-menu/weekly-menu.model';
 
+export interface Stock {
+  ingredientId: number;
+  unitOfMeasure: string;
+  amount: number;
+}
+export function stockKey({
+  ingredientId,
+  unitOfMeasure,
+}: Pick<Stock, 'ingredientId' | 'unitOfMeasure'>): string {
+  return ingredientId + ':' + unitOfMeasure.trim().toLowerCase();
+}
+const DAYS = [
+  'Monday',
+  'Tuesday',
+  'Wednesday',
+  'Thursday',
+  'Friday',
+  'Saturday',
+  'Sunday',
+];
 export interface RecipeBook {
+  inventory?: Stock[];
   recipes: RecipeDetails[];
   ingredients: Ingredient[];
   menu: WeeklyMenuItem[];
@@ -16,7 +37,8 @@ function isNamedRecord(value: unknown): value is Ingredient {
   return (
     isRecord(value) &&
     Number.isSafeInteger(value['id']) &&
-    typeof value['name'] === 'string'
+    typeof value['name'] === 'string' &&
+    !!value['name'].trim()
   );
 }
 
@@ -34,6 +56,34 @@ function isBook(value: unknown): value is RecipeBook {
     return false;
   }
   const ingredientIds = new Set(ingredients.map((item) => item.id));
+
+  const inventory = value['inventory'] === undefined ? [] : value['inventory'];
+  if (!Array.isArray(inventory)) {
+    return false;
+  }
+  const keys = new Set<string>();
+  for (const row of inventory) {
+    if (!isRecord(row)) {
+      return false;
+    }
+    const { ingredientId, unitOfMeasure, amount } = row;
+    if (
+      typeof ingredientId !== 'number' ||
+      !ingredientIds.has(ingredientId) ||
+      typeof unitOfMeasure !== 'string' ||
+      !unitOfMeasure.trim() ||
+      typeof amount !== 'number' ||
+      !Number.isFinite(amount) ||
+      amount < 0
+    ) {
+      return false;
+    }
+    const key = stockKey({ ingredientId, unitOfMeasure });
+    if (keys.has(key)) {
+      return false;
+    }
+    keys.add(key);
+  }
   const recipeIds = new Set<number>();
   for (const recipe of recipes) {
     if (
@@ -54,8 +104,11 @@ function isBook(value: unknown): value is RecipeBook {
         (entry['id'] !== undefined && !Number.isSafeInteger(entry['id'])) ||
         !isNamedRecord(entry['ingredient']) ||
         !ingredientIds.has(entry['ingredient'].id) ||
+        typeof entry['amount'] !== 'number' ||
+        entry['amount'] <= 0 ||
         !Number.isFinite(entry['amount']) ||
-        typeof entry['unitOfMeasure'] !== 'string'
+        typeof entry['unitOfMeasure'] !== 'string' ||
+        !entry['unitOfMeasure'].trim()
       ) {
         return false;
       }
@@ -65,10 +118,12 @@ function isBook(value: unknown): value is RecipeBook {
     meal === null || (isNamedRecord(meal) && recipeIds.has(meal.id));
   return (
     ingredientIds.size === ingredients.length &&
+    new Set(menu.map((day) => day?.day)).size === menu.length &&
     menu.every(
       (day) =>
         isRecord(day) &&
         typeof day['day'] === 'string' &&
+        DAYS.includes(day['day']) &&
         validMeal(day['lunch']) &&
         validMeal(day['dinner']),
     )
@@ -79,7 +134,18 @@ export function validateBook(value: unknown): RecipeBook {
   if (!isBook(value)) {
     throw new Error('Invalid recipe book');
   }
-  return value;
+  return {
+    ...value,
+    inventory: value.inventory ?? [],
+    menu: DAYS.map(
+      (day) =>
+        value.menu.find((item) => item.day === day) ?? {
+          day,
+          lunch: null,
+          dinner: null,
+        },
+    ),
+  };
 }
 
 export function nextId(items: readonly { id: number }[]): number {

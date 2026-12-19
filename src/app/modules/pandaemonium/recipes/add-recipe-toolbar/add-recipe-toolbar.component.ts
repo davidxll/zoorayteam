@@ -59,10 +59,9 @@ export class AddRecipeToolbarComponent {
 
   protected onAddClicked() {
     this.add.emit(this.recipeName);
-    this.recipeName = '';
   }
 
   protected isRecipeNameValid() {
-    return this.recipeName && this.recipeName.trim().length !== 0;
+    return this.recipeName.trim().length !== 0;
   }
 }

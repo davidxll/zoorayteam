@@ -6,10 +6,12 @@ import {
   OnInit,
 } from '@angular/core';
 
+import { RecipeBookService } from '../recipe-book.service';
+import { Recipe } from '../recipes/recipe.model';
+import { RecipeService } from '../recipes/recipe.service';
 import { DailyMenuComponent } from './daily-menu/daily-menu.component';
 import { WeeklyMenuItem } from './weekly-menu.model';
 import { WeeklyMenuService } from './weekly-menu.service';
-
 @Component({
   selector: 'app-weekly-menu',
   standalone: true,
@@ -17,7 +19,8 @@ import { WeeklyMenuService } from './weekly-menu.service';
   changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <div class="toolbar mb-4">
-      <span></span>
+      <button class="btn-purple" (click)="save()">Save</button>
+      <button class="btn-cancel" (click)="getWeeklyMenu()">Cancel</button>
       <button
         class="btn-green"
         [disabled]="!weeklyMenu.length"
@@ -31,9 +34,8 @@ import { WeeklyMenuService } from './weekly-menu.service';
     >
       <app-daily-menu
         *ngFor="let item of weeklyMenu"
-        [weekday]="item.day"
-        [lunch]="item.lunch?.name"
-        [dinner]="item.dinner?.name"
+        [item]="item"
+        [recipes]="recipes"
       ></app-daily-menu>
     </div>
   `,
@@ -41,19 +43,34 @@ import { WeeklyMenuService } from './weekly-menu.service';
 export class WeeklyMenuComponent implements OnInit {
   private readonly weeklyMenuService = inject(WeeklyMenuService);
 
+  private readonly store = inject(RecipeBookService);
+  private readonly recipeService = inject(RecipeService);
+  protected recipes: Recipe[] = [];
+  protected save() {
+    this.weeklyMenuService
+      .updateWeeklyMenu(this.weeklyMenu)
+      .subscribe(() => this.getWeeklyMenu());
+  }
   protected weeklyMenu: WeeklyMenuItem[] = [];
 
   ngOnInit(): void {
     this.getWeeklyMenu();
   }
 
-  private getWeeklyMenu(): void {
+  protected getWeeklyMenu(): void {
+    this.store.editError.set('');
+    this.recipeService
+      .getRecipes()
+      .subscribe((recipes) => (this.recipes = recipes));
     this.weeklyMenuService
       .getWeeklyMenu()
       .subscribe((response) => (this.weeklyMenu = response));
   }
 
   protected clearWeeklyMenu(): void {
+    if (!confirm('Clear all meals for this week?')) {
+      return;
+    }
     const cleared = this.weeklyMenu.map((item) => ({
       ...item,
       lunch: null,
