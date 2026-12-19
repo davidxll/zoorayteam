@@ -1,5 +1,5 @@
+import { ChangeDetectionStrategy, Component, output } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { Component, output, ChangeDetectionStrategy } from '@angular/core';
 
 @Component({
   selector: 'app-add-ingredient-toolbar',
@@ -10,37 +10,59 @@ import { Component, output, ChangeDetectionStrategy } from '@angular/core';
     <div class="toolbar mb-4">
       <div class="toolbar-input">
         <div class="toolbar-icon-blue">
-          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M12 6v6m0 0v6m0-6h6m-6 0H6"
+            />
           </svg>
         </div>
         <input
           [(ngModel)]="ingredientName"
-          (keypress)="isIngredientNameValid() && $event.key =='Enter' ? onAddClicked() : null"
+          (keypress)="
+            isIngredientNameValid() && $event.key === 'Enter'
+              ? onAddClicked()
+              : null
+          "
           type="text"
           maxlength="50"
-          aria-label="ingredient name" placeholder="Enter new ingredient name">
+          aria-label="ingredient name"
+          placeholder="Enter new ingredient name"
+        />
       </div>
 
       <div class="btn-container">
-        <button class="btn-blue" [disabled]="!isIngredientNameValid()" (click)="onAddClicked()">Add</button>
-        <button class="btn-cancel" (click)="cancel.emit()">Cancel</button>
+        <button
+          class="btn-blue"
+          [disabled]="!isIngredientNameValid()"
+          (click)="onAddClicked()"
+        >
+          Add
+        </button>
+        <button class="btn-cancel" (click)="cancelled.emit()">Cancel</button>
       </div>
     </div>
-  `
+  `,
 })
 export class AddIngredientToolbarComponent {
   readonly add = output<string>();
-  readonly cancel = output<void>();
+  readonly cancelled = output<void>();
 
-  ingredientName: string;
+  protected ingredientName = '';
 
-  onAddClicked() {
+  protected onAddClicked() {
     this.add.emit(this.ingredientName);
     this.ingredientName = '';
   }
 
-  isIngredientNameValid() {
+  protected isIngredientNameValid() {
     return this.ingredientName && this.ingredientName.trim().length !== 0;
   }
 }

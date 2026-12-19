@@ -1,29 +1,43 @@
-import { RecipeBookService } from '../recipe-book.service';
-import { Injectable } from '@angular/core';
+import { inject, Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
+
+import { RecipeBookService } from '../recipe-book.service';
 import { ShoppingList } from './shopping-list.model';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class ShoppingCartService {
-
-  constructor(
-    private store: RecipeBookService
-  ) { }
+  private readonly store = inject(RecipeBookService);
 
   getShoppingCart(): Observable<ShoppingList> {
-    return this.store.read(book => {
+    return this.store.read((book) => {
       const required: ShoppingList['required'] = [];
       for (const day of book.menu) {
         for (const meal of [day.lunch, day.dinner]) {
-          if (!meal) continue;
-          const recipe = book.recipes.find(item => item.id === meal.id);
-          for (const { ingredient, amount, unitOfMeasure } of recipe?.ingredients ?? []) {
-            const existing = required.find(item =>
-              item.ingredient === ingredient.name && item.unitOfMeasure === unitOfMeasure);
-            if (existing) existing.amount += Number(amount);
-            else required.push({ ingredient: ingredient.name, amount: Number(amount), unitOfMeasure });
+          if (!meal) {
+            continue;
+          }
+          const recipe = book.recipes.find((item) => item.id === meal.id);
+          for (const {
+            ingredient,
+            amount,
+            unitOfMeasure,
+          } of recipe?.ingredients ?? []) {
+            const existing = required.find(
+              (item) =>
+                item.ingredient === ingredient.name &&
+                item.unitOfMeasure === unitOfMeasure,
+            );
+            if (existing) {
+              existing.amount += Number(amount);
+            } else {
+              required.push({
+                ingredient: ingredient.name,
+                amount: Number(amount),
+                unitOfMeasure,
+              });
+            }
           }
         }
       }

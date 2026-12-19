@@ -1,19 +1,29 @@
-import { EventEmitter, Injectable } from '@angular/core';
+import { Injectable } from '@angular/core';
+import { Subject } from 'rxjs';
+
 import { AlertMessage } from './alert-message.model';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class AlertService {
-
-  alert = new EventEmitter<AlertMessage>();
+  private readonly messages = new Subject<AlertMessage>();
+  readonly alert = this.messages.asObservable();
+  success(message: string, icon: AlertMessage['icon']): void {
+    const alert: AlertMessage = {
+      level: 'success',
+      message,
+      icon,
+      length: 4000,
+    };
+    this.sendMessage(alert);
+  }
 
   sendMessage(message: AlertMessage) {
-    this.dismissMessage();
-    this.alert.emit(message);
+    this.messages.next(message);
   }
 
   dismissMessage() {
-    this.alert.emit({ message: '', level: 'dismiss' });
+    this.messages.next({ message: '', level: 'dismiss' });
   }
 }

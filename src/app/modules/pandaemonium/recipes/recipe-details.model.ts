@@ -1,14 +1,14 @@
-import { Ingredient } from "../ingredients/ingredient.model";
-import { Recipe } from "./recipe.model";
+import { Ingredient } from '../ingredients/ingredient.model';
+import { Recipe } from './recipe.model';
 
-export class RecipeDetails extends Recipe {
+export interface RecipeDetails extends Recipe {
   description?: string;
   ingredients: RecipeIngredient[];
 }
 
-export class RecipeIngredient {
-  id: number;
-  amount: number = 1;
-  unitOfMeasure: string = 'Unit';
+export interface RecipeIngredient {
+  id?: number;
+  amount: number;
+  unitOfMeasure: string;
   ingredient: Ingredient;
 }

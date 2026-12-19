@@ -1,42 +1,31 @@
-import { RecipeBookService } from '../recipe-book.service';
-import { Injectable } from '@angular/core';
+import { inject, Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
-import { WeeklyMenuItem } from './weekly-menu.model';
-import { AlertService } from 'src/app/shared/alerts/alert.service';
-import { AlertMessage } from 'src/app/shared/alerts/alert-message.model';
 import { tap } from 'rxjs/operators';
+import { AlertService } from 'src/app/shared/alerts/alert.service';
+
+import { RecipeBookService } from '../recipe-book.service';
+import { WeeklyMenuItem } from './weekly-menu.model';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class WeeklyMenuService {
-  constructor(
-    private store: RecipeBookService,
-    private alertService: AlertService
-  ) { }
+  private readonly store = inject(RecipeBookService);
+  private readonly alertService = inject(AlertService);
 
   getWeeklyMenu(): Observable<WeeklyMenuItem[]> {
-    return this.store.read(book => book.menu);
+    return this.store.read((book) => book.menu);
   }
 
   updateWeeklyMenu(weeklyMenu: WeeklyMenuItem[]): Observable<void> {
-    return this.store.update(book => {
-      book.menu = weeklyMenu.map(({ day, lunch, dinner }) => ({
-        day,
-        lunch: lunch && { id: lunch.id, name: lunch.name },
-        dinner: dinner && { id: dinner.id, name: dinner.name }
-      }));
-    })
+    return this.store
+      .update((book) => {
+        book.menu = weeklyMenu;
+      })
       .pipe(
-        tap(() => {
-          const result = {
-            level: 'success',
-            message: `Updated Weekly Menu`,
-            icon: 'switch-vertical',
-            length: 4000
-          } as AlertMessage;
-          this.alertService.sendMessage(result);
-        })
+        tap(() =>
+          this.alertService.success(`Updated Weekly Menu`, 'switch-vertical'),
+        ),
       );
   }
 }

@@ -13,7 +13,11 @@ export class SandKeyService {
   private reserve(): number {
     const name = 'paper-sand.last';
     try {
-      this.last = Math.max(Date.now(), this.last + 1, Number(localStorage.getItem(name)) + 1);
+      this.last = Math.max(
+        Date.now(),
+        this.last + 1,
+        Number(localStorage.getItem(name)) + 1,
+      );
       localStorage.setItem(name, String(this.last));
     } catch {
       this.last = Math.max(Date.now(), this.last + 1);

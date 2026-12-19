@@ -70,3 +70,9 @@ Keep row calculations in the state service. The grid directive passes section, r
 ## Styling and assets
 
 Keep feature-specific styles beside the component. [main.scss](src/styles/main.scss) loads Tailwind, shared controls, papyrus styles, and route themes. Check [angular.json](angular.json) when an asset exists locally but is missing from the build. Its asset rules exclude selected images from the published output.
+
+## Implementation responsibilities
+
+Components own interactions and view state. Services coordinate business logic and persistence. Models define data contracts, utilities contain pure functions, and directives manage DOM integrations. Keep navigation and lazy loading in routes and feature-independent controls and notifications in shared UI.
+
+Before automated fixes, ESLint reported 130 errors and Prettier flagged 53 files across the full source tree. Formatting checks cover maintained TypeScript and tooling scripts. The initial review of 44 TypeScript files found 23 uninitialized properties, five dependency ordering errors under native class fields and a stale menu name after a combined save. Save the recipe and menu together and resolve meal names by ID before writing. Invalid stored books must never be overwritten with seed data.

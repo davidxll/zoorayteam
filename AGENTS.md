@@ -25,5 +25,9 @@ Use the Node.js version pinned in `.nvmrc` and npm 11. Run commands from the rep
 ## Verification
 
 - Run `npm run build` for application changes. The production output is in `dist/browser/`.
-- There are no test or lint scripts in `package.json`. Exercise affected routes in the browser. For recipe changes, use a fresh browser profile to check seed data, cancel an edit, then save an edit and reload to verify persistence.
+- Run `npm run format:check`, `npm run lint` and `npm run typecheck`. Exercise affected routes in the browser. For recipe changes, use a fresh browser profile to check seed data, cancel an edit, then save an edit and reload to verify persistence.
 - For routing, asset, or deployment changes, also run `npm run build:pages`. The default base path is `/zoorayteam/`. CI overrides it in `.github/workflows/build-test-deploy.yaml` and checks the built base URL, script and style bundles, and recipe JSON.
+
+## TypeScript style
+
+Use PascalCase for classes and interfaces, camelCase for members and variables, CONSTANT_CASE for immutable globals and Angular kebab-case filenames with feature suffixes. Prefer named exports and interfaces for plain data. Use braces, omit redundant public modifiers and inferred types, keep injected dependencies private and readonly, and limit template members to protected where possible. Avoid explicit any and document necessary assertions. Use `npm run format` for Prettier's 80-column target, semicolons and multiline trailing commas.
