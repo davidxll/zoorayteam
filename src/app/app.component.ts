@@ -105,7 +105,7 @@ import {
                 width="36"
                 height="36"
                 class="mr-3 shrink-0"
-                src="./assets/icons/paw.svg"
+                src="assets/img/favicon-preview.png"
                 alt=""
               />
               <a class="text-xl font-semibold" routerLink="/">Zoorayteam</a>

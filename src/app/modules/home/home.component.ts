@@ -9,12 +9,12 @@ import { BookLinkComponent } from 'src/app/shared/book-link.component';
   changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <main
-      class="mx-auto flex min-h-[75vh] max-w-5xl flex-col-reverse items-center justify-center gap-8 px-5 py-10 text-center md:flex-row md:justify-between md:text-left"
+      class="mx-auto flex min-h-[75vh] max-w-6xl flex-col-reverse items-center justify-center gap-8 px-5 py-6 text-center md:flex-row md:justify-between md:text-left"
     >
       <div
-        class="rounded-xl bg-white/80 dark:bg-emerald-950/90 dark:text-emerald-50 p-4"
+        class="min-w-0 rounded-3xl bg-white/90 shadow-lg dark:bg-emerald-950/90 dark:text-emerald-50 p-5 lg:p-8"
       >
-        <h1 class="text-4xl font-bold tracking-tight sm:text-7xl lg:text-8xl">
+        <h1 class="text-4xl font-bold tracking-tight sm:text-6xl lg:text-7xl">
           Zoorayteam
         </h1>
         <p
@@ -34,8 +34,15 @@ import { BookLinkComponent } from 'src/app/shared/book-link.component';
         >
           <a
             routerLink="/fox-hound"
-            class="rounded-lg bg-emerald-900 text-white px-5 py-3 font-semibold hover:bg-emerald-700 dark:bg-emerald-300 dark:text-emerald-950 dark:hover:bg-emerald-200"
+            class="inline-flex items-center gap-2 rounded-lg bg-amber-400 px-5 py-3 font-semibold text-emerald-950 hover:bg-amber-300"
           >
+            <img
+              src="assets/img/generated-image.png"
+              alt=""
+              width="22"
+              height="22"
+              class="-rotate-12"
+            />
             Explore Fox Hound
           </a>
           <a
@@ -47,11 +54,11 @@ import { BookLinkComponent } from 'src/app/shared/book-link.component';
         </nav>
       </div>
       <img
-        src="assets/img/logo_mix.png"
-        width="512"
-        height="512"
+        src="assets/img/Designer.png"
+        width="1024"
+        height="1024"
         alt=""
-        class="h-auto w-40 -rotate-6 drop-shadow-lg md:w-1/3 md:min-w-0"
+        class="h-auto w-56 rounded-3xl border-4 border-white/90 shadow-xl sm:w-72 md:w-2/5 md:shrink-0 lg:w-[46%]"
       />
     </main>
     <div class="container mx-auto grid grid-cols-12 pt-4 pb-6 px-4">
